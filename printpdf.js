@@ -20,8 +20,8 @@
     return loaded[src];
   }
   function libs(){
-    return loadScript('vendor/printpdf/html2canvas.min.js?v=1.4.1').then(function(){
-      return loadScript('vendor/printpdf/jspdf.umd.min.js?v=2.5.1'); });
+    return loadScript('/vendor/printpdf/html2canvas.min.js?v=1.4.1').then(function(){
+      return loadScript('/vendor/printpdf/jspdf.umd.min.js?v=2.5.1'); });
   }
   function status(t){
     dlgOpen('<h3>Making your PDF…</h3><p id="pdfstat">'+esc(t)+'</p>');

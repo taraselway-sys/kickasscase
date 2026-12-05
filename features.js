@@ -416,8 +416,8 @@ function loadPdfJs(){
   if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
   if(pdfjsP) return pdfjsP;
   pdfjsP=new Promise(function(res,rej){
-    var s=document.createElement('script'); s.src='vendor/pdfjs/pdf.min.js?v='+PDFJS_V; s.async=true;
-    s.onload=function(){ if(!window.pdfjsLib) return rej(); window.pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.js?v='+PDFJS_V; res(window.pdfjsLib); };
+    var s=document.createElement('script'); s.src='/vendor/pdfjs/pdf.min.js?v='+PDFJS_V; s.async=true;
+    s.onload=function(){ if(!window.pdfjsLib) return rej(); window.pdfjsLib.GlobalWorkerOptions.workerSrc='/vendor/pdfjs/pdf.worker.min.js?v='+PDFJS_V; res(window.pdfjsLib); };
     s.onerror=function(){ pdfjsP=null; rej(); };
     document.head.appendChild(s);
   });
@@ -1201,7 +1201,7 @@ function initFeatures(){
   initMoreSheet();
   // show() also refreshes the new pages
   var _show=show;
-  window.show=function(id){ _show(id);
+  window.show=function(id){ _show(id); setPageAddress(id);
     if(id==='dates') renderDates();
     if(id==='complaint'){ renderClaimWizard(); updateMeter(); }
     if(id==='rebuttal') renderRebuttal();
@@ -1220,10 +1220,25 @@ function initFeatures(){
   // a restored backup or a deleted record can leave the edit forms pointing nowhere
   var _calc=calcDeadline; window.calcDeadline=function(){ _calc(); renderHomeDates(); };
   renderClaimWizard(); updateMeter(); renderRebuttal(); renderPacket(); renderDates(); renderHome();
-  // a shared link can open one page directly: kickasscase.netlify.app/notyourfault -> /?page=notyourfault
-  try{ var pq=new URLSearchParams(location.search).get('page'); var PAGE_ALIAS={notyourfault:'blamed',legislature:'legislature',fixthebureau:'legislature'};
-    var pid=pq&&(PAGE_ALIAS[pq]||pq);
+  // every page has its own address (kickasscase.netlify.app/divorce); older ?page= links still open the page
+  try{ var pq=new URLSearchParams(location.search).get('page');
+    var fromPath=location.pathname.replace(/^\/+|\/+$/g,'').toLowerCase();
+    var pid=(fromPath&&PAGE_FROM_SLUG[fromPath])||(pq&&(PAGE_FROM_SLUG[pq]||pq));
     if(pid && document.getElementById('v-'+pid)){ setTimeout(function(){ show(pid); window.scrollTo(0,0); },0); }
+    else setPageAddress('home');
+  }catch(e){}
+}
+/* Page addresses. The hosting settings (netlify.toml) send each of these to the app. */
+var PAGE_SLUG={home:'',howto:'howitworks',timeline:'chronology',exhibits:'evidence',witnesses:'witnesses',docs:'correspondence',
+  records:'records',deadline:'deadline',dates:'mydeadlines',packet:'casepacket',court:'court',parenting:'parentingplan',decree:'divorce',
+  complaint:'complaint',stage:'whereami',rebuttal:'rebuttal',damages:'damages',mediation:'mediation',nocause:'nocause',ai:'claude',
+  care:'selfcare',blamed:'notyourfault',checklist:'checklist',legislature:'fixthebureau',learn:'guide',terms:'terms'};
+var PAGE_FROM_SLUG=(function(){ var m={legislature:'legislature'}; for(var k in PAGE_SLUG){ if(PAGE_SLUG[k]) m[PAGE_SLUG[k]]=k; } return m; })();
+function setPageAddress(id){
+  try{ if(!(id in PAGE_SLUG) || !window.history || !history.replaceState) return;
+    var q=new URLSearchParams(location.search); q.delete('page'); var qs=q.toString();
+    var url='/'+PAGE_SLUG[id]+(qs?'?'+qs:'')+location.hash;
+    if(url!==location.pathname+location.search+location.hash) history.replaceState(history.state,'',url);
   }catch(e){}
 }
 

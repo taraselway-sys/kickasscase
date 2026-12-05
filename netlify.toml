@@ -11,6 +11,123 @@
   to = "/"
   status = 301
 
+# Every page has its own address. Each one opens the app, which then shows that page.
+# (fixthebureau, notyourfault and legislature are folders with their own sharing pages.)
+[[redirects]]
+  from = "/howitworks"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/chronology"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/evidence"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/witnesses"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/correspondence"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/records"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/deadline"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/mydeadlines"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/casepacket"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/court"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/parentingplan"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/divorce"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/complaint"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/whereami"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/rebuttal"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/damages"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/mediation"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/nocause"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/claude"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/selfcare"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/checklist"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/guide"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/index.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
