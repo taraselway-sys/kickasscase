@@ -1004,3 +1004,11 @@ ul.srclist a{white-space:nowrap;font-weight:600}
 .eghelp li{display:flex;align-items:center;gap:10px;background:#eef1f5;border-radius:10px;padding:9px 10px}
 .eghelp b{flex:0 0 30px;height:30px;border-radius:50%;background:#16304f;color:#fff;text-align:center;line-height:30px}
 .eghelp span{font-size:13.5px;line-height:1.3;color:#16304f;font-weight:600;word-break:break-word}
+.egvid-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;cursor:pointer;color:#fff;background:linear-gradient(160deg,#0f2238 0%,#16304f 55%,#3d4550 100%);overflow:hidden}
+.egvid-play{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid #a7b0bb;color:#fff;font-size:24px;line-height:56px;text-align:center;margin-bottom:6px}
+.egvid-btn:hover .egvid-play,.egvid-btn:focus-visible .egvid-play{background:rgba(255,255,255,.25)}
+.egvid-t{font-size:26px;font-weight:800;letter-spacing:.14em}
+.egvid-s{font-size:13px;color:#c9d0d8}
+.egvid p{margin:8px 0 0;font-size:13.5px;line-height:1.4}
+.egvid-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.egvid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}

@@ -1435,3 +1435,18 @@ function setPageAddress(id){
   });
   window.addEventListener('afterprint',function(){ var pv=document.getElementById('ew-pv'); if(pv){ setTimeout(function(){ pv.style.display='none'; pv.innerHTML=''; },350); } });
 })();
+
+/* Eagles page video: load the Vimeo player only after the person taps play. */
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.egvid-btn'); if(!b) return;
+    var id=b.getAttribute('data-vimeo'); if(!/^[0-9]+$/.test(id)) return;
+    var f=document.createElement('iframe');
+    f.src='https://player.vimeo.com/video/'+id+'?autoplay=1&dnt=1';
+    f.allow='autoplay; fullscreen; picture-in-picture'; f.setAttribute('allowfullscreen','');
+    f.title=b.getAttribute('aria-label').replace(/^Play: /,'');
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    var w=document.createElement('div'); w.className='egvid-frame'; w.appendChild(f);
+    b.replaceWith(w);
+  });
+})();
