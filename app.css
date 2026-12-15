@@ -874,3 +874,23 @@ ul.srclist a{white-space:nowrap;font-weight:600}
 .lwdoc{font-family:Georgia,"Times New Roman",serif;font-size:10.5pt;line-height:1.35;color:#111;max-width:6.5in;margin:0 auto}
 .lwdoc p{margin:0 0 8pt}
 @media print{.lwdoc{padding:.35in .15in}}
+
+/* Eagles and raptors page: dark green and tan instead of navy and gold */
+#v-eagles{--navy:#1e3d2f;--blue:#2f5a43;--tint:#eef2ea;--gold:#a88a55}
+#v-eagles .legdoc{background:linear-gradient(135deg,#1e3d2f 0%,#2f5a43 100%);border-color:#1e3d2f;box-shadow:0 2px 8px rgba(30,61,47,.2)}
+#v-eagles .legdoc:hover,#v-eagles .legdoc:focus-visible{box-shadow:0 6px 16px rgba(30,61,47,.3)}
+#v-eagles .legdoc-d{color:#e4e9dc}
+#v-eagles .legdoc-go{color:#c2a878}
+#v-eagles .card.pintro{border-color:#d3dccb;border-left-color:#1e3d2f}
+#v-eagles .phead .picon{background:linear-gradient(150deg,#16301f,#2f5a43);color:#c2a878;box-shadow:0 4px 12px rgba(30,61,47,.25)}
+#v-eagles h2{color:#1e3d2f}
+#v-eagles button.pri{background:#1e3d2f;border-color:#1e3d2f}
+#v-eagles .lwmsg{font-size:14px;color:#1e3d2f;margin-top:6px}
+#eg-write-card .lw-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#eg-write-card textarea#ew-letter{font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.45}
+.egstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media(min-width:760px){.egstats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.egstat{background:#eef2ea;border:1px solid #d3dccb;border-top:4px solid #c2a878;border-radius:12px;padding:13px 12px;text-align:center}
+.egstat b{display:block;font-size:26px;line-height:1.1;color:#1e3d2f;font-weight:800;margin-bottom:6px}
+.egstat span{display:block;font-size:12.5px;line-height:1.35;color:#3d4a40}
+.egsrc{grid-column:1/-1;margin:0;font-size:11.5px;color:var(--mut)}

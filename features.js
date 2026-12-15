@@ -990,7 +990,7 @@ var MENU=[
  ['Family court',[['parenting','Parenting plan'],['decree','Divorce decree']]],
  ['Human Rights Bureau',[['complaint','The complaint'],['stage','Where am I?'],['rebuttal','The rebuttal'],['damages','What you are owed'],['mediation','Mediation'],['nocause','If you get “no reasonable cause”']]],
  ['Support',[['ai','Working with Claude'],['care','Looking after yourself'],['blamed','Why They Blame You'],['checklist','Progress checklist']]],
- ['Take action',[['legislature','Fix the Bureau: the 2027 Legislature']]],
+ ['Take action',[['legislature','Fix the Bureau: the 2027 Legislature'],['eagles','Protect eagles and raptors from lead']]],
  ['Your saved work',[['act:exportAll()','Back up my work','download'],['act:document.getElementById(\'imp\').click()','Restore from a backup','upload']]],
  ['The full guide (Human Rights Bureau cases)',[['learn','Pro Se Power! — read the whole guide'],['url:'+GUIDE_PDF,'Pro Se Power! Guide & Workbook (PDF)','book-open'],['url:'+SHEETS_PDF,'Blank worksheets only (PDF)','file-text']]],
  ['About',[['terms','Terms and disclaimer']]]];
@@ -1112,7 +1112,7 @@ function buildFurniture(){
    the working tools come first, and reading cards fold into expandable panels. */
 var PAGE_ICONS={deadline:'◷',timeline:'☰',exhibits:'▣',witnesses:'✎',docs:'✉',records:'▤',complaint:'☑',
   stage:'◴',rebuttal:'⇄',damages:'¤',mediation:'⚖',nocause:'⚠',ai:'⌘',care:'❦',checklist:'✓',
-  howto:'ⓘ',blamed:'◉',legislature:'⚑',court:'▧',parenting:'♡',decree:'⧉',dates:'⧗',packet:'⎘',terms:'©',learn:'§'};
+  howto:'ⓘ',blamed:'◉',legislature:'⚑',eagles:'⚑',court:'▧',parenting:'♡',decree:'⧉',dates:'⧗',packet:'⎘',terms:'©',learn:'§'};
 function wordsIn(el){ return (el.textContent||'').trim().split(/\s+/).filter(Boolean).length; }
 function cardToPanel(card){
   var h=card.querySelector(':scope > h3, :scope > h4'), title='';
@@ -1232,7 +1232,7 @@ function initFeatures(){
 var PAGE_SLUG={home:'',howto:'howitworks',timeline:'chronology',exhibits:'evidence',witnesses:'witnesses',docs:'correspondence',
   records:'records',deadline:'deadline',dates:'mydeadlines',packet:'casepacket',court:'court',parenting:'parentingplan',decree:'divorce',
   complaint:'complaint',stage:'whereami',rebuttal:'rebuttal',damages:'damages',mediation:'mediation',nocause:'nocause',ai:'claude',
-  care:'selfcare',blamed:'notyourfault',checklist:'checklist',legislature:'fixthebureau',learn:'guide',terms:'terms'};
+  care:'selfcare',blamed:'notyourfault',checklist:'checklist',legislature:'fixthebureau',eagles:'eagles',learn:'guide',terms:'terms'};
 var PAGE_FROM_SLUG=(function(){ var m={legislature:'legislature'}; for(var k in PAGE_SLUG){ if(PAGE_SLUG[k]) m[PAGE_SLUG[k]]=k; } return m; })();
 function setPageAddress(id){
   try{ if(!(id in PAGE_SLUG) || !window.history || !history.replaceState) return;
@@ -1344,4 +1344,90 @@ function setPageAddress(id){
     if(typeof printInPlace==='function') printInPlace('lw-pv'); else window.print();
   });
   window.addEventListener('afterprint',function(){ var pv=document.getElementById('lw-pv'); if(pv){ setTimeout(function(){ pv.style.display='none'; pv.innerHTML=''; },350); } });
+})();
+
+
+/* ================= Eagles and raptors page ================= */
+/* Join me form: posts to Netlify Forms on this same site, like the Fix the Bureau form. */
+(function(){
+  var form=document.getElementById('eg-form'); if(!form) return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var msg=document.getElementById('eg-msg'), btn=document.getElementById('eg-send');
+    var need=['eg-name','eg-email','eg-story'];
+    for(var i=0;i<need.length;i++){ var el=document.getElementById(need[i]); if(!el.value.trim()){ msg.textContent='Please fill in your name, email and how you would like to help.'; el.focus(); return; } }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('eg-email').value.trim())){ msg.textContent='Please check your email address.'; return; }
+    if(!document.getElementById('eg-ok').checked){ msg.textContent='Please check the box to confirm you understand this form sends what you wrote to me.'; return; }
+    var file=document.getElementById('eg-file').files[0];
+    if(file && file.size>8*1024*1024){ msg.textContent='That file is larger than 8 MB. Please choose a smaller one, or send the form without it.'; return; }
+    var data=new FormData(form); data.set('form-name','eagles-submission');
+    btn.disabled=true; msg.textContent='Sending\u2026';
+    fetch('/',{method:'POST',body:data}).then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      form.reset(); msg.textContent='Thank you. Your information was sent to me.';
+    }).catch(function(){
+      msg.textContent='It did not send. Please check your connection and try again.';
+    }).then(function(){ btn.disabled=false; });
+  });
+})();
+
+/* Write your legislators about eagles and raptors: builds a letter on this device only. Nothing is sent anywhere. */
+(function(){
+  var make=document.getElementById('ew-make'); if(!make) return;
+  function v(id){ var e=document.getElementById(id); return e?e.value.trim():''; }
+  function today(){ var d=new Date(); var m=['January','February','March','April','May','June','July','August','September','October','November','December']; return m[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear(); }
+  function build(){
+    var name=v('ew-name'), town=v('ew-town'), to=v('ew-to'), own=v('ew-own'), em=v('ew-email'), ph=v('ew-phone');
+    var where=town?(town+', Montana'):'Montana';
+    var L=[];
+    L.push(today()); L.push('');
+    L.push('Dear '+(to||'Montana Legislator')+':'); L.push('');
+    L.push('My name is '+(name||'[your name]')+', and I live in '+where+'. I am writing to ask you to support the Montana Eagle and Raptor Rescue and Protection Act in the 2027 session.'); L.push('');
+    L.push('Bald and golden eagles and other raptors across Montana are being poisoned by lead from bullet fragments left in gut piles and unrecovered animals. Nearly 90% of free-flying bald eagles tested in Montana in winter had lead above background levels. Since 2011, sections 87-1-201(13) and 87-1-301(6), MCA, have barred Fish, Wildlife and Parks and the Fish and Wildlife Commission from regulating \u201cthe chemical elements of ammunition used for hunting,\u201d so our wildlife managers cannot act.'); L.push('');
+    L.push('Please support legislation that would:');
+    L.push('\u2022 Strike the lead clause from 87-1-201(13) and 87-1-301(6), while keeping the general bar on regulating firearms and ammunition.');
+    L.push('\u2022 Allow lead rules only in priority areas, after a scientific review, tribal consultation and a local hearing.');
+    L.push('\u2022 Offer hunters vouchers for nonlead ammunition for a full season before any rule takes effect, redeemable at Montana stores.');
+    L.push('\u2022 Give access vouchers to low-income, tribal, disabled and youth hunters, so no one is priced out of hunting.');
+    L.push('\u2022 Fund range demonstrations, gut-pile options and grants to raptor rescue centers.');
+    L.push('\u2022 Require a lead monitoring study and reports every two years.');
+    L.push('\u2022 Never restrict possessing or transporting lead ammunition, and never apply state rules inside reservation boundaries.');
+    L.push('\u2022 Use zero General Fund dollars.');
+    L.push('');
+    if(own){ L.push(own); L.push(''); }
+    L.push('You can read the information sheet and proposed bill language at kickasscase.netlify.app/eagles.'); L.push('');
+    L.push('Thank you for your time.'); L.push('');
+    L.push('Sincerely,'); L.push('');
+    L.push(name||'[your name]'); L.push(where);
+    if(em) L.push(em); if(ph) L.push(ph);
+    return L.join('\n');
+  }
+  function msg(t){ var m=document.getElementById('ew-msg'); if(m) m.textContent=t; }
+  make.addEventListener('click',function(){
+    if(!v('ew-name')){ var n=document.getElementById('ew-name'); n.focus(); document.getElementById('ew-out').hidden=false; msg('Please type your name first, then tap Write my letter.'); return; }
+    document.getElementById('ew-letter').value=build();
+    document.getElementById('ew-out').hidden=false; msg('');
+    document.getElementById('ew-letter').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  function text(){ return document.getElementById('ew-letter').value; }
+  document.getElementById('ew-mail').addEventListener('click',function(){
+    var to=v('ew-toemail').replace(/\s+/g,'');
+    var href='mailto:'+encodeURI(to)+'?subject='+encodeURIComponent('Please support the Montana Eagle and Raptor Rescue and Protection Act')+'&body='+encodeURIComponent(text());
+    window.location.href=href;
+    msg('Your email app should open with the letter. If it does not, use Copy it and paste the letter into an email.');
+  });
+  document.getElementById('ew-copy').addEventListener('click',function(){
+    var t=text();
+    function done(){ msg('Copied. Paste it into an email or a document.'); }
+    function fallback(){ var a=document.getElementById('ew-letter'); a.focus(); a.select(); try{ document.execCommand('copy'); done(); }catch(e){ msg('Select the letter and copy it.'); } }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,fallback); } else fallback();
+  });
+  document.getElementById('ew-print').addEventListener('click',function(){
+    var pv=document.getElementById('ew-pv'); pv.innerHTML='';
+    var d=document.createElement('div'); d.className='lwdoc';
+    text().split(/\n\n+/).forEach(function(para){ var p=document.createElement('p'); para.split('\n').forEach(function(line,i){ if(i) p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode(line)); }); d.appendChild(p); });
+    pv.appendChild(d);
+    if(typeof printInPlace==='function') printInPlace('ew-pv'); else window.print();
+  });
+  window.addEventListener('afterprint',function(){ var pv=document.getElementById('ew-pv'); if(pv){ setTimeout(function(){ pv.style.display='none'; pv.innerHTML=''; },350); } });
 })();
