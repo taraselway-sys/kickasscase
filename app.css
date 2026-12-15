@@ -1012,3 +1012,5 @@ ul.srclist a{white-space:nowrap;font-weight:600}
 .egvid p{margin:8px 0 0;font-size:13.5px;line-height:1.4}
 .egvid-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
 .egvid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.egdocone{grid-template-columns:1fr !important;margin:12px 0 4px}
+.eghb{margin:12px 0 0;padding:9px 12px;background:#eef1f5;border-left:4px solid #16304f;border-radius:8px;font-size:13.5px;line-height:1.4}
