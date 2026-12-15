@@ -1137,7 +1137,7 @@ function layoutPage(v){
   kids.forEach(function(c){
     var isList=/(-list|-print|-sheet|-form)$/.test(c.id||'') || c.classList.contains('printout') || c.classList.contains('stages') ||
                c.classList.contains('toolhead') || c.classList.contains('evbar') || c.classList.contains('srchwrap') || c.id==='dt-all' || c.id==='cp-outwrap' || c.id==='rq-outwrap';
-    if(c.classList.contains('pagefoot')){ foot.push(c); return; }
+    if(c.classList.contains('pagefoot')||c.classList.contains('pageend')){ foot.push(c); return; }
     if(c.classList.contains('printout') && last){ last.push(c); return; }   // a printout stays with the tool that makes it
     if(isList || c.tagName==='H3' || c.classList.contains('cw') || c.classList.contains('rbw') || c.classList.contains('ctool') || c.querySelector('input,textarea,select')){ primary.push(c); last=primary; return; }
     if(c.tagName==='DETAILS'){ read.push(c); last=null; return; }
