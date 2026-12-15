@@ -1396,7 +1396,7 @@ function setPageAddress(id){
     L.push('\u2022 Fund range demonstrations, gut-pile options and grants to raptor rescue centers.');
     L.push('\u2022 Require a lead monitoring study and reports every two years.');
     L.push('\u2022 Never restrict possessing or transporting lead ammunition, and never apply state rules inside reservation boundaries.');
-    L.push('\u2022 Use zero General Fund dollars.');
+    L.push('\u2022 Spend zero General Fund dollars.');
     L.push('');
     if(own){ L.push(own); L.push(''); }
     L.push('You can read the information sheet and proposed bill language at kickasscase.netlify.app/eagles.'); L.push('');
