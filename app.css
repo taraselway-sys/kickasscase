@@ -960,3 +960,4 @@ ul.srclist a{white-space:nowrap;font-weight:600}
 .eghero{margin:0 0 12px;border-radius:13px;overflow:hidden;background:#16304f}
 .eghero img{display:block;width:100%;height:auto;aspect-ratio:1600/1174;object-fit:cover;max-height:440px}
 .eghero figcaption{font-size:12px;line-height:1.4;color:#dde3ea;padding:7px 12px 9px}
+.egdocone{grid-template-columns:1fr !important;margin:12px 0 4px}
