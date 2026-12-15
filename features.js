@@ -1201,7 +1201,7 @@ function initFeatures(){
   initMoreSheet();
   // show() also refreshes the new pages
   var _show=show;
-  window.show=function(id){ _show(id); setPageAddress(id);
+  window.show=function(id){ _show(id); setPageAddress(id); setPageTitle(id);
     if(id==='dates') renderDates();
     if(id==='complaint'){ renderClaimWizard(); updateMeter(); }
     if(id==='rebuttal') renderRebuttal();
@@ -1228,6 +1228,10 @@ function initFeatures(){
     else setPageAddress('home');
   }catch(e){}
 }
+/* Pages with a browser-tab name of their own. Every other page keeps the app's name. */
+var BASE_TITLE=document.title;
+var PAGE_TITLE={eagles:'Protect Montana\u2019s Eagles and Raptors from Lead \u2014 Kickass Case Builder'};
+function setPageTitle(id){ try{ document.title=PAGE_TITLE[id]||BASE_TITLE; }catch(e){} }
 /* Page addresses. The hosting settings (netlify.toml) send each of these to the app. */
 var PAGE_SLUG={home:'',howto:'howitworks',timeline:'chronology',exhibits:'evidence',witnesses:'witnesses',docs:'correspondence',
   records:'records',deadline:'deadline',dates:'mydeadlines',packet:'casepacket',court:'court',parenting:'parentingplan',decree:'divorce',
