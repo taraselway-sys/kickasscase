@@ -1173,14 +1173,17 @@ function inSocialBrowser(){ return /FBAN|FBAV|FB_IAB|FBIOS|Instagram/i.test(navi
 function showWelcome(){
   if($('welcome')) return;
   var ig=/Instagram/i.test(navigator.userAgent||'');
+  var eg=/[?&]page=eagles\b/.test(location.search)||/^\/eagles\/?$/.test(location.pathname);
   var w=document.createElement('div'); w.id='welcome'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-labelledby','welcome-h');
   w.innerHTML='<div class="wbox">'+
+    (eg?'<h2 id="welcome-h">Thank you for being here.</h2>'+
+    '<p class="wmsg">Montana\u2019s eagles and raptors are being poisoned by lead, and state law keeps our own wildlife managers from doing anything about it. Here you can learn what is happening, read the bill, write your legislators, and join me. We are stronger in numbers and standing together.</p>':
     '<h2 id="welcome-h">Welcome.</h2>'+
-    '<p class="wmsg">You\u2019re not doing this alone anymore. Everything here is free, and everything you type stays on your device. Now let\u2019s kick some ass.</p>'+
+    '<p class="wmsg">You\u2019re not doing this alone anymore. Everything here is free, and everything you type stays on your device. Now let\u2019s kick some ass.</p>')+
     '<p class="wsig">\u2013Tara</p>'+
     (inSocialBrowser()?'<div class="wsocial"><b>You’re in '+(ig?'Instagram':'Facebook')+'’s browser.</b> Your work may not be saved here. Tap ••• and choose <b>Open in browser</b>.</div>':'')+
     '<p class="wfine"><button type="button" class="wlink" onclick="closeWelcome();show(\'terms\')">Read the terms and disclaimer</button></p>'+
-    '<button type="button" class="pri wgo" onclick="closeWelcome()">Let’s get started</button></div>';
+    '<button type="button" class="pri wgo" onclick="closeWelcome()">'+(eg?'Let’s protect them':'Let’s get started')+'</button></div>';
   document.body.appendChild(w); document.body.classList.add('welcoming');
   setTimeout(function(){ var b=w.querySelector('.wgo'); if(b) try{ b.focus(); }catch(e){} },50);
 }
