@@ -1456,3 +1456,25 @@ function setPageAddress(id){
     b.replaceWith(w);
   });
 })();
+
+/* Eagles slide carousel: one slide at a time, buttons, arrow keys and swipe. */
+(function(){
+  function setup(d){
+    var imgs=d.querySelectorAll('.egdeck-v img'), n=imgs.length, i=0;
+    var prev=d.querySelector('.egdeck-prev'), next=d.querySelector('.egdeck-next'), lab=d.querySelector('.egdeck-n');
+    function go(k){ if(k<0||k>=n) return; imgs[i].classList.remove('on'); i=k; imgs[i].classList.add('on');
+      lab.textContent=(i+1)+' / '+n; prev.disabled=(i===0); next.disabled=(i===n-1);
+      if(imgs[i+1]) imgs[i+1].loading='eager'; }
+    prev.addEventListener('click',function(){ go(i-1); });
+    next.addEventListener('click',function(){ go(i+1); });
+    d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){ go(i+1); e.preventDefault(); } else if(e.key==='ArrowLeft'){ go(i-1); e.preventDefault(); } });
+    var v=d.querySelector('.egdeck-v'), x0=null, y0=null;
+    v.addEventListener('touchstart',function(e){ var t=e.touches[0]; x0=t.clientX; y0=t.clientY; },{passive:true});
+    v.addEventListener('touchend',function(e){ if(x0===null) return; var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+      if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) go(dx<0?i+1:i-1); },{passive:true});
+    v.addEventListener('click',function(e){ var r=v.getBoundingClientRect(); go(e.clientX-r.left<r.width/3?i-1:i+1); });
+    go(0);
+  }
+  function init(){ document.querySelectorAll('.egdeck').forEach(setup); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
