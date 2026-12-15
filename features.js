@@ -1112,7 +1112,7 @@ function buildFurniture(){
    the working tools come first, and reading cards fold into expandable panels. */
 var PAGE_ICONS={deadline:'◷',timeline:'☰',exhibits:'▣',witnesses:'✎',docs:'✉',records:'▤',complaint:'☑',
   stage:'◴',rebuttal:'⇄',damages:'¤',mediation:'⚖',nocause:'⚠',ai:'⌘',care:'❦',checklist:'✓',
-  howto:'ⓘ',blamed:'◉',legislature:'⚑',eagles:'⚑',court:'▧',parenting:'♡',decree:'⧉',dates:'⧗',packet:'⎘',terms:'©',learn:'§'};
+  howto:'ⓘ',blamed:'◉',legislature:'⚑',eagles:'⚑',egletters:'⚑',court:'▧',parenting:'♡',decree:'⧉',dates:'⧗',packet:'⎘',terms:'©',learn:'§'};
 function wordsIn(el){ return (el.textContent||'').trim().split(/\s+/).filter(Boolean).length; }
 function cardToPanel(card){
   var h=card.querySelector(':scope > h3, :scope > h4'), title='';
@@ -1173,7 +1173,7 @@ function inSocialBrowser(){ return /FBAN|FBAV|FB_IAB|FBIOS|Instagram/i.test(navi
 function showWelcome(){
   if($('welcome')) return;
   var ig=/Instagram/i.test(navigator.userAgent||'');
-  var eg=/[?&]page=eagles\b/.test(location.search)||/^\/eagles\/?$/.test(location.pathname);
+  var eg=/[?&]page=eagles(-letters)?\b/.test(location.search)||/^\/eagles(\/letters)?\/?$/.test(location.pathname);
   var hb=/[?&]page=(fixthebureau|legislature)\b/.test(location.search)||/^\/(fixthebureau|legislature)\/?$/.test(location.pathname);
   var w=document.createElement('div'); w.id='welcome'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-labelledby','welcome-h');
   w.innerHTML='<div class="wbox">'+
@@ -1236,13 +1236,13 @@ function initFeatures(){
 }
 /* Pages with a browser-tab name of their own. Every other page keeps the app's name. */
 var BASE_TITLE=document.title;
-var PAGE_TITLE={eagles:'Protect Montana\u2019s Eagles and Raptors from Lead \u2014 Kickass Case Builder'};
+var PAGE_TITLE={eagles:'Protect Montana\u2019s Eagles and Raptors from Lead \u2014 Kickass Case Builder',egletters:'Letters I Have Sent \u2014 Protect Montana\u2019s Eagles and Raptors from Lead'};
 function setPageTitle(id){ try{ document.title=PAGE_TITLE[id]||BASE_TITLE; }catch(e){} }
 /* Page addresses. The hosting settings (netlify.toml) send each of these to the app. */
 var PAGE_SLUG={home:'',howto:'howitworks',timeline:'chronology',exhibits:'evidence',witnesses:'witnesses',docs:'correspondence',
   records:'records',deadline:'deadline',dates:'mydeadlines',packet:'casepacket',court:'court',parenting:'parentingplan',decree:'divorce',
   complaint:'complaint',stage:'whereami',rebuttal:'rebuttal',damages:'damages',mediation:'mediation',nocause:'nocause',ai:'claude',
-  care:'selfcare',blamed:'notyourfault',checklist:'checklist',legislature:'fixthebureau',eagles:'eagles',learn:'guide',terms:'terms'};
+  care:'selfcare',blamed:'notyourfault',checklist:'checklist',legislature:'fixthebureau',eagles:'eagles',egletters:'eagles-letters',learn:'guide',terms:'terms'};
 var PAGE_FROM_SLUG=(function(){ var m={legislature:'legislature'}; for(var k in PAGE_SLUG){ if(PAGE_SLUG[k]) m[PAGE_SLUG[k]]=k; } return m; })();
 function setPageAddress(id){
   try{ if(!(id in PAGE_SLUG) || !window.history || !history.replaceState) return;
