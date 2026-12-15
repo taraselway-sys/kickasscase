@@ -1024,3 +1024,4 @@ ul.srclist a{white-space:nowrap;font-weight:600}
 :is(#v-eagles,#v-egletters) .egletters a:hover{background:#eef1f5;border-color:#a7b0bb}
 
 #v-egletters .egback{margin:0 0 10px}
+@media(min-width:760px){#eg-docs-list > .legdoc:last-child:nth-child(odd){grid-column:1 / -1}}
