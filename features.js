@@ -1183,7 +1183,7 @@ function showWelcome(){
     '<p class="wmsg">Montana\u2019s eagles and raptors are being poisoned by lead, and state law keeps our own wildlife managers from doing anything about it. Here you can learn what is happening, read the bill, write your legislators, and join me. We are stronger in numbers and standing together.</p>':
     '<h2 id="welcome-h">Welcome.</h2>'+
     '<p class="wmsg">You\u2019re not doing this alone anymore. Everything here is free, and everything you type stays on your device. Now let\u2019s kick some ass.</p>')+
-    '<p class="wsig">\u2013Tara</p>'+
+    '<div class="wsigrow"><img class="wme" src="/icons/tara-headshot.jpg" width="56" height="56" alt="Tara Walker"><p class="wsig">\u2013Tara</p></div>'+
     (inSocialBrowser()?'<div class="wsocial"><b>You’re in '+(ig?'Instagram':'Facebook')+'’s browser.</b> Your work may not be saved here. Tap ••• and choose <b>Open in browser</b>.</div>':'')+
     '<p class="wfine"><button type="button" class="wlink" onclick="closeWelcome();show(\'terms\')">Read the terms and disclaimer</button></p>'+
     '<button type="button" class="pri wgo" onclick="closeWelcome()">'+(eg?'Let’s protect them':hb?'Let’s fix it':'Let’s get started')+'</button></div>';
