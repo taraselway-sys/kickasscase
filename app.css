@@ -1073,3 +1073,11 @@ ul.srclist a{white-space:nowrap;font-weight:600}
 #v-eagles .egsrc a,#v-eagles .egallies a{overflow-wrap:anywhere}
 #v-eagles ul.egallies{padding-left:18px}
 #v-eagles ul.egallies li{margin:6px 0}
+#v-eagles figure.egsfig{float:right;width:38%;max-width:220px;margin:4px 0 6px 12px}
+#v-eagles figure.egsfig.egwide{float:none;width:100%;max-width:none;margin:8px 0}
+#v-eagles figure.egsfig img{width:100%;height:auto;display:block;border-radius:6px}
+#v-eagles figure.egsfig figcaption{font-size:.72em;color:#666;font-style:italic;line-height:1.3;margin-top:3px}
+#v-eagles details.egstory{overflow:hidden}
+#v-eagles ul.egallies li.eggrp{list-style:none;margin:12px 0 4px -18px;font-weight:700;color:#16304f;text-transform:uppercase;font-size:.8em;letter-spacing:.06em}
+#v-eagles .egct{font-size:.9em;color:#444;overflow-wrap:anywhere}
+@media (max-width:480px){#v-eagles figure.egsfig{float:none;width:100%;max-width:none;margin:6px 0}}
