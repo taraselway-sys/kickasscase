@@ -1218,3 +1218,13 @@ body.hrbpage #menubtn{border-color:#e0b083;color:#fff}
 .egvid-btn .egvid-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
 .egvid-btn.egvid-cover > span{position:relative;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .egvid-btn.egvid-cover .egvid-s{color:#fff}
+/* eagles page: learning sections fold open by type */
+#v-eagles .egfold > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0;padding:4px 0}
+#v-eagles .egfold > summary::-webkit-details-marker{display:none}
+#v-eagles .egfold > summary .eglearn{margin:0;font-size:13px;padding:6px 14px}
+#v-eagles .egfold-d{flex:1;min-width:150px;font-size:14px;color:#1f4d2e;font-weight:600}
+#v-eagles .egfold-c{flex:none;width:34px;height:34px;border-radius:50%;background:#1f4d2e;position:relative}
+#v-eagles .egfold-c::before{content:"";position:absolute;left:50%;top:44%;width:9px;height:9px;border-right:3px solid #e0b083;border-bottom:3px solid #e0b083;transform:translate(-50%,-50%) rotate(45deg)}
+#v-eagles .egfold[open] > summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #e0b083}
+#v-eagles .egfold[open] > summary .egfold-c::before{top:56%;transform:translate(-50%,-50%) rotate(225deg)}
+#v-eagles .egfold > summary:focus-visible{outline:2px solid #b87333;outline-offset:4px;border-radius:8px}

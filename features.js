@@ -1332,6 +1332,15 @@ function setPageAddress(id){
   });
 })();
 
+/* Folded learning sections: open the one that holds whatever a link points to. */
+(function(){
+  function openFor(el){ for(var d=el&&el.closest&&el.closest('details.egfold'); d; d=d.parentElement&&d.parentElement.closest('details.egfold')) d.open=true; }
+  function fromHash(){ var h=(location.hash||'').slice(1); if(!h) return; var el=null; try{ el=document.getElementById(decodeURIComponent(h)); }catch(e){}
+    if(el&&el.closest('details.egfold')){ openFor(el); setTimeout(function(){ try{ el.scrollIntoView(); }catch(e){} },60); } }
+  window.addEventListener('hashchange',fromHash); window.addEventListener('load',function(){ setTimeout(fromHash,300); });
+  window.egOpenFor=openFor;
+})();
+
 /* Share buttons: copy the item's link and say so; if copying is blocked, show the link with a Copy button. */
 (function(){
   function abs(u){ return /^https?:/.test(u)?u:(location.origin+u); }
