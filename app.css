@@ -1053,3 +1053,7 @@ ul.srclist a{white-space:nowrap;font-weight:600}
 #v-eagles .egtx-l{cursor:pointer}
 #v-eagles .egtx-l.on{background:#f2b705;color:#16304f;border-radius:3px}
 #v-eagles .egaud .egcap{color:#dde3ea;margin:6px 0 0}
+#v-eagles .eglearn{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:#16304f;color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#v-eagles #eg-read-list{margin:0 0 14px}
+#v-eagles #eg-read-list .eghb:first-of-type{margin-top:12px}
+#v-eagles .egsub{margin-top:22px;padding-top:16px;border-top:1px solid #dde3ea}
