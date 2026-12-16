@@ -1141,3 +1141,10 @@ body.egpage #dlgscrim{background:rgba(20,53,32,.5)}
 body.egpage #dlg{border-top:5px solid #7b1e2b;box-shadow:0 0 0 2px #b87333,0 12px 40px rgba(0,0,0,.25)}
 body.egpage #dlg h3,body.egpage #dlg .dlab{color:#1f4d2e}
 body.egpage #drop button.dlink svg,body.egpage #moresheet button.dlink svg{color:#7b1e2b;stroke:#7b1e2b}
+
+/* letters page passcode */
+#v-egletters.egl-locked > :not(.phead):not(#egl-back-list):not(#egl-gate-list){display:none !important}
+#v-egletters:not(.egl-locked) #egl-gate-list{display:none}
+#egl-gate-list input{margin:0 0 10px}
+#egl-gate-list h3{margin-top:0}
+body.egpage #egl-gate-list input:focus{border-color:#1f4d2e}

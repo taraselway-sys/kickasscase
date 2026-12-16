@@ -1205,6 +1205,22 @@ function initFeatures(){
   layoutAllPages();
   initEvidenceViewer();
   initMoreSheet();
+  // letters page passcode (keeps casual visitors out; the check compares a SHA-256 hash)
+  (function(){
+    var sec=$('v-egletters'), form=$('egl-gate-form'); if(!sec||!form) return;
+    var H='232e4680e1c1856b86d2d0d9e1a5a271da64140dfc62ac91f3fd9d34c75c21db', K='egl_ok';
+    function open(){ sec.classList.remove('egl-locked'); }
+    try{ if(localStorage.getItem(K)===H) open(); }catch(e){}
+    form.addEventListener('submit',function(ev){ ev.preventDefault();
+      var inp=$('egl-gate-in'), err=$('egl-gate-err'), v=(inp.value||'').trim();
+      function bad(){ err.style.display='block'; inp.value=''; inp.focus(); }
+      if(!(window.crypto&&crypto.subtle)){ bad(); return; }
+      crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(buf){
+        var h=Array.prototype.map.call(new Uint8Array(buf),function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
+        if(h===H){ err.style.display='none'; try{ localStorage.setItem(K,H); }catch(e){} open(); } else bad();
+      },bad);
+    });
+  })();
   // show() also refreshes the new pages
   var _show=show;
   window.show=function(id){ _show(id); setPageAddress(id); setPageTitle(id);
