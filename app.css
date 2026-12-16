@@ -1057,3 +1057,10 @@ ul.srclist a{white-space:nowrap;font-weight:600}
 #v-eagles #eg-read-list{margin:0 0 14px}
 #v-eagles #eg-read-list .eghb:first-of-type{margin-top:12px}
 #v-eagles .egsub{margin-top:22px;padding-top:16px;border-top:1px solid #dde3ea}
+#v-egletters .egall{margin:10px 0 0;border:1px solid #dde3ea;border-radius:10px;background:#fff}
+#v-egletters .egall summary{cursor:pointer;padding:10px 14px;font-weight:800;color:#16304f}
+#v-egletters .egleg{list-style:none;margin:0;padding:0 14px 10px;display:grid;grid-template-columns:1fr;gap:0 24px}
+@media(min-width:760px){#v-egletters .egleg{grid-template-columns:1fr 1fr}}
+#v-egletters .egleg li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #eef1f5;font-size:14px}
+#v-egletters .egleg i{font-style:normal;color:#5b6470;font-size:12.5px;white-space:nowrap}
+#v-egletters .egleg a{white-space:nowrap;font-size:13px;font-weight:700;color:#16304f}
