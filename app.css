@@ -1214,3 +1214,7 @@ body.hrbpage #menubtn{border-color:#e0b083;color:#fff}
 .egdlbtn{display:inline-block;padding:8px 16px;border-radius:999px;background:#1f4d2e;color:#fff !important;font-size:13.5px;font-weight:700;text-decoration:none}
 .egdlbtn::before{content:"\2193\00a0"}
 .egdlbtn:hover{background:#7b1e2b}
+.egvid-btn.egvid-cover{background:#000}
+.egvid-btn .egvid-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
+.egvid-btn.egvid-cover > span{position:relative;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.egvid-btn.egvid-cover .egvid-s{color:#fff}
