@@ -1116,8 +1116,8 @@ body.egpage #menubtn{border-color:#e0b083;color:#fff}
 @media(min-width:760px){#v-eagles .legvids.egvidlong{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #v-eagles .egvidlong .legvid-btn,#v-eagles .egvidlong .legvid iframe{aspect-ratio:16/9}
 #v-eagles .egvidlong .legvid.legvid-on iframe{max-width:none}
-#v-eagles .egqr{margin:8px 0 0}
-#v-eagles .egqr img{width:180px;height:180px;border:6px solid #fff;border-radius:10px;box-shadow:0 0 0 2px #b87333}
+.egqr{margin:8px 0 0}
+.egqr img{width:180px;height:180px;border:6px solid #fff;border-radius:10px;box-shadow:0 0 0 2px #b87333}
 body.egpage .band:has(> .tagline){display:none}
 body.egpage nav{display:none}
 
@@ -1287,3 +1287,7 @@ body.hrbpage nav{display:none}
 
 #v-eagles .egtop.egtop-one{display:block;overflow:visible;padding:0}
 #v-eagles .egtop.egtop-one img{display:block;width:100%;max-width:640px;margin:0 auto}
+
+#v-legislature .egqr img{box-shadow:0 0 0 2px #b87333}
+#v-home .egqr img{box-shadow:0 0 0 2px var(--gold)}
+#v-home #home-share-list a{color:var(--blue)}

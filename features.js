@@ -1389,7 +1389,7 @@ function setPageAddress(id){
     L.push('\u2022 Audit the Bureau and fund the fix.');
     L.push('');
     if(own){ L.push(own); L.push(''); }
-    L.push('You can read the information sheet and proposed bill language at kickasscase.netlify.app/fixthebureau.'); L.push('');
+    L.push('You can read the information sheet and proposed bill language at www.tinyurl.com/montanahrb.'); L.push('');
     L.push('Thank you for your time.'); L.push('');
     L.push('Sincerely,'); L.push('');
     L.push(name||'[your name]'); L.push(where);
