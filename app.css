@@ -1064,3 +1064,12 @@ ul.srclist a{white-space:nowrap;font-weight:600}
 #v-egletters .egleg li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #eef1f5;font-size:14px}
 #v-egletters .egleg i{font-style:normal;color:#5b6470;font-size:12.5px;white-space:nowrap}
 #v-egletters .egleg a{white-space:nowrap;font-size:13px;font-weight:700;color:#16304f}
+/* Eagles page: stories section */
+#v-eagles details.egstory{border:1px solid #d5dbe3;border-left:4px solid #16304f;border-radius:6px;margin:8px 0;padding:0 12px;background:#fff}
+#v-eagles details.egstory summary{cursor:pointer;padding:10px 0;font-weight:600;color:#16304f}
+#v-eagles details.egstory[open] summary{border-bottom:1px solid #e3e7ec;margin-bottom:6px}
+#v-eagles .egplace{display:inline-block;background:#16304f;color:#fff;font-size:.72em;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:3px;margin-right:6px;vertical-align:1px}
+#v-eagles .egsrc{font-size:.85em;color:#555;font-style:italic}
+#v-eagles .egsrc a,#v-eagles .egallies a{overflow-wrap:anywhere}
+#v-eagles ul.egallies{padding-left:18px}
+#v-eagles ul.egallies li{margin:6px 0}
