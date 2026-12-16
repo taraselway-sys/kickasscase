@@ -1202,3 +1202,15 @@ body.hrbpage #menubtn{border-color:#e0b083;color:#fff}
 #v-eagles #eg-shorts-list .egv{margin:0;max-width:none}
 @media(min-width:760px){#v-eagles #eg-shorts-list .egstack{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #v-eagles #eg-shorts-list .egshare{padding:7px 10px;font-size:12.5px}
+/* shareable graphics with download buttons */
+#v-eagles .egdls{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){#v-eagles .egdls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#v-eagles .egdl{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+#v-eagles .egdl img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #e0b083}
+#v-eagles .egdl.egdl-tall img{max-width:300px}
+#v-eagles .egdl.egdl-qr img{max-width:200px}
+#v-eagles .egdl figcaption{text-align:center;font-size:13.5px;line-height:1.35;display:flex;flex-direction:column;gap:2px}
+#v-eagles .egdl figcaption span{color:var(--mut)}
+.egdlbtn{display:inline-block;padding:8px 16px;border-radius:999px;background:#1f4d2e;color:#fff !important;font-size:13.5px;font-weight:700;text-decoration:none}
+.egdlbtn::before{content:"\2193\00a0"}
+.egdlbtn:hover{background:#7b1e2b}
