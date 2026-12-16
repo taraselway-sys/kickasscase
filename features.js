@@ -1205,19 +1205,30 @@ function initFeatures(){
   layoutAllPages();
   initEvidenceViewer();
   initMoreSheet();
-  // letters page passcode (keeps casual visitors out; the check compares a SHA-256 hash)
+  // sent letters open with a passcode (keeps casual visitors out; the check compares a SHA-256 hash)
   (function(){
-    var sec=$('v-egletters'), form=$('egl-gate-form'); if(!sec||!form) return;
-    var H='232e4680e1c1856b86d2d0d9e1a5a271da64140dfc62ac91f3fd9d34c75c21db', K='egl_ok';
-    function open(){ sec.classList.remove('egl-locked'); }
-    try{ if(localStorage.getItem(K)===H) open(); }catch(e){}
+    var gate=$('egl-gate'), form=$('egl-gate-form'); if(!gate||!form) return;
+    var H='232e4680e1c1856b86d2d0d9e1a5a271da64140dfc62ac91f3fd9d34c75c21db', K='egl_ok', want='';
+    function ok(){ try{ return localStorage.getItem(K)===H; }catch(e){ return false; } }
+    function shut(){ gate.classList.remove('on'); want=''; }
+    document.addEventListener('click',function(ev){
+      var a=ev.target.closest&&ev.target.closest('a[href^="/eagles/docs/letters/"]'); if(!a||ok()) return;
+      ev.preventDefault(); want=a.getAttribute('href'); $('egl-gate-err').style.display='none'; $('egl-gate-in').value='';
+      gate.classList.add('on'); setTimeout(function(){ try{ $('egl-gate-in').focus(); }catch(e){} },50);
+    });
+    $('egl-gate-x').addEventListener('click',shut);
+    gate.addEventListener('click',function(ev){ if(ev.target===gate) shut(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&gate.classList.contains('on')) shut(); });
     form.addEventListener('submit',function(ev){ ev.preventDefault();
       var inp=$('egl-gate-in'), err=$('egl-gate-err'), v=(inp.value||'').trim();
       function bad(){ err.style.display='block'; inp.value=''; inp.focus(); }
       if(!(window.crypto&&crypto.subtle)){ bad(); return; }
       crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(buf){
         var h=Array.prototype.map.call(new Uint8Array(buf),function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
-        if(h===H){ err.style.display='none'; try{ localStorage.setItem(K,H); }catch(e){} open(); } else bad();
+        if(h!==H){ bad(); return; }
+        try{ localStorage.setItem(K,H); }catch(e){}
+        var go=want; shut();
+        if(go){ var w=null; try{ w=window.open(go,'_blank'); }catch(e){} if(!w) location.href=go; }
       },bad);
     });
   })();

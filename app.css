@@ -1142,9 +1142,14 @@ body.egpage #dlg{border-top:5px solid #7b1e2b;box-shadow:0 0 0 2px #b87333,0 12p
 body.egpage #dlg h3,body.egpage #dlg .dlab{color:#1f4d2e}
 body.egpage #drop button.dlink svg,body.egpage #moresheet button.dlink svg{color:#7b1e2b;stroke:#7b1e2b}
 
-/* letters page passcode */
-#v-egletters.egl-locked > :not(.phead):not(#egl-back-list):not(#egl-gate-list){display:none !important}
-#v-egletters:not(.egl-locked) #egl-gate-list{display:none}
-#egl-gate-list input{margin:0 0 10px}
-#egl-gate-list h3{margin-top:0}
-body.egpage #egl-gate-list input:focus{border-color:#1f4d2e}
+/* sent letters passcode */
+#egl-gate{display:none;position:fixed;inset:0;z-index:9100;background:rgba(20,53,32,.66);padding:16px;align-items:center;justify-content:center}
+#egl-gate.on{display:flex}
+#egl-gate form{background:#fff;border-radius:16px;max-width:400px;width:100%;padding:20px 18px 16px;border-top:5px solid #7b1e2b;box-shadow:0 0 0 2px #b87333,0 20px 50px rgba(0,0,0,.3)}
+#egl-gate h3{margin:0 0 6px;color:#1f4d2e;font-size:19px}
+#egl-gate p{margin:0 0 12px;font-size:15px}
+#egl-gate input{margin:0 0 10px}
+#egl-gate input:focus{border-color:#1f4d2e}
+#egl-gate .pri{background:#1f4d2e;color:#fff}
+#egl-gate .row{margin:0}
+@media print{#egl-gate{display:none !important}}
