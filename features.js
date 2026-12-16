@@ -1476,7 +1476,7 @@ function setPageAddress(id){
     L.push('\u2022 Spend zero General Fund dollars.');
     L.push('');
     if(own){ L.push(own); L.push(''); }
-    L.push('You can read the information sheet and proposed bill language at kickasscase.netlify.app/eagles.'); L.push('');
+    L.push('You can read the information sheet and proposed bill language at www.tinyurl.com/montanaeagles.'); L.push('');
     L.push('Thank you for your time.'); L.push('');
     L.push('Sincerely,'); L.push('');
     L.push(name||'[your name]'); L.push(where);
