@@ -1053,7 +1053,7 @@ ul.srclist a{white-space:nowrap;font-weight:600}
 #v-eagles .egtx-l{cursor:pointer}
 #v-eagles .egtx-l.on{background:#e0b083;color:#1f4d2e;border-radius:3px}
 #v-eagles .egaud .egcap{color:#efe4d2;margin:6px 0 0}
-#v-eagles .eglearn{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:#1f4d2e;color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+:is(#v-eagles,#v-legislature) .eglearn{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:#1f4d2e;color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 #v-eagles #eg-read-list{margin:0 0 14px}
 #v-eagles #eg-read-list .eghb:first-of-type{margin-top:12px}
 #v-eagles .egsub{margin-top:22px;padding-top:16px;border-top:1px solid #efe4d2}
@@ -1101,7 +1101,7 @@ body.egpage #menubtn{border-color:#e0b083;color:#fff}
 :is(#v-eagles,#v-egletters) .legvid-btn:hover .legvid-play{background:#7b1e2b}
 :is(#v-eagles,#v-egletters) .legdoc{border-left:5px solid #b87333}
 :is(#v-eagles,#v-egletters) .legdoc-go{color:#e0b083}
-#v-eagles .eglearn{background:#7b1e2b}
+:is(#v-eagles,#v-legislature) .eglearn{background:#7b1e2b}
 #v-eagles .egstat{border-top-color:#b87333}
 #v-eagles .egtiles div{border-top-color:#7b1e2b}
 #v-eagles .egzero{border-left:6px solid #7b1e2b}
@@ -1219,19 +1219,19 @@ body.hrbpage #menubtn{border-color:#e0b083;color:#fff}
 .egvid-btn.egvid-cover > span{position:relative;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .egvid-btn.egvid-cover .egvid-s{color:#fff}
 /* eagles page: learning sections fold open by type */
-#v-eagles .egfold > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0;padding:4px 0}
-#v-eagles .egfold > summary::-webkit-details-marker{display:none}
-#v-eagles .egfold > summary .eglearn{margin:0;font-size:13px;padding:6px 14px}
-#v-eagles .egfold-d{flex:1;min-width:150px;font-size:14px;color:#1f4d2e;font-weight:600}
-#v-eagles .egfold-c{flex:none;width:34px;height:34px;border-radius:50%;background:#1f4d2e;position:relative}
-#v-eagles .egfold-c::before{content:"";position:absolute;left:50%;top:44%;width:9px;height:9px;border-right:3px solid #e0b083;border-bottom:3px solid #e0b083;transform:translate(-50%,-50%) rotate(45deg)}
-#v-eagles .egfold[open] > summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #e0b083}
-#v-eagles .egfold[open] > summary .egfold-c::before{top:56%;transform:translate(-50%,-50%) rotate(225deg)}
-#v-eagles .egfold > summary:focus-visible{outline:2px solid #b87333;outline-offset:4px;border-radius:8px}
+:is(#v-eagles,#v-legislature) .egfold > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0;padding:4px 0}
+:is(#v-eagles,#v-legislature) .egfold > summary::-webkit-details-marker{display:none}
+:is(#v-eagles,#v-legislature) .egfold > summary .eglearn{margin:0;font-size:13px;padding:6px 14px}
+:is(#v-eagles,#v-legislature) .egfold-d{flex:1;min-width:150px;font-size:14px;color:#1f4d2e;font-weight:600}
+:is(#v-eagles,#v-legislature) .egfold-c{flex:none;width:34px;height:34px;border-radius:50%;background:#1f4d2e;position:relative}
+:is(#v-eagles,#v-legislature) .egfold-c::before{content:"";position:absolute;left:50%;top:44%;width:9px;height:9px;border-right:3px solid #e0b083;border-bottom:3px solid #e0b083;transform:translate(-50%,-50%) rotate(45deg)}
+:is(#v-eagles,#v-legislature) .egfold[open] > summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #e0b083}
+:is(#v-eagles,#v-legislature) .egfold[open] > summary .egfold-c::before{top:56%;transform:translate(-50%,-50%) rotate(225deg)}
+:is(#v-eagles,#v-legislature) .egfold > summary:focus-visible{outline:2px solid #b87333;outline-offset:4px;border-radius:8px}
 
-#v-eagles .egmore{margin:22px 2px 12px}
-#v-eagles .egmore h3{margin:0 0 6px;font-size:20px;color:#7b1e2b}
-#v-eagles .egmore p{margin:0;font-size:15px;line-height:1.5;color:#1f4d2e}
+:is(#v-eagles,#v-legislature) .egmore{margin:22px 2px 12px}
+:is(#v-eagles,#v-legislature) .egmore h3{margin:0 0 6px;font-size:20px;color:#7b1e2b}
+:is(#v-eagles,#v-legislature) .egmore p{margin:0;font-size:15px;line-height:1.5;color:#1f4d2e}
 
 /* Fix the Bureau page: maroon, copper and gold throughout (matches its header and logo) */
 body.hrbpage{--navy:#5e1622;--blue:#8a2f1f;--gold:#c9a24a;--ok:#8a2f1f;--tint:#fbf3ea;--line:#e6d5c0;--bg:#fbf8f3}
@@ -1270,3 +1270,12 @@ body.hrbpage #dlg{border-top:5px solid #5e1622;box-shadow:0 0 0 2px #b87333,0 12
 body.hrbpage #dlg h3,body.hrbpage #dlg .dlab{color:#5e1622}
 #v-legislature .phead .picon{background:linear-gradient(150deg,#4a0f1a,#7b1e2b);color:#e8c56a;box-shadow:0 4px 12px rgba(94,22,34,.25)}
 #v-legislature .card.pintro{border-color:#e6d5c0;border-left-color:#5e1622}
+
+/* Fix the Bureau page organized like the eagles page */
+#v-legislature .eglearn{background:#5e1622}
+#v-legislature .egfold-d,#v-legislature .egmore p{color:#5e1622}
+#v-legislature .egfold-c{background:#5e1622}
+#v-legislature .egfold-c::before{border-color:#e8c56a}
+#v-legislature .egmore h3{color:#7b1e2b}
+body.hrbpage .band:has(> .tagline){display:none}
+body.hrbpage nav{display:none}
