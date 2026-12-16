@@ -1165,12 +1165,12 @@ body.egpage #drop button.dlink svg,body.egpage #moresheet button.dlink svg{color
 @media (max-width:480px){.egtot{grid-template-columns:repeat(2,1fr)}}
 
 /* eagles videos hosted with the site: one column, each player in its own shape */
-#v-eagles .egstack{display:block;margin:0 0 14px}
-#v-eagles .egv{margin:0 auto 20px;max-width:720px}
-#v-eagles .egv.egv-tall{max-width:330px}
-#v-eagles .egv .legvid-btn,#v-eagles .egv video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#000}
-#v-eagles .egv.egv-tall .legvid-btn,#v-eagles .egv.egv-tall video{aspect-ratio:9/16}
-#v-eagles .egv p{text-align:center;font-size:14.5px;margin:8px 0 0}
+:is(#v-eagles,#v-legislature) .egstack{display:block;margin:0 0 14px}
+:is(#v-eagles,#v-legislature) .egv{margin:0 auto 20px;max-width:720px}
+:is(#v-eagles,#v-legislature) .egv.egv-tall{max-width:330px}
+:is(#v-eagles,#v-legislature) .egv :is(.legvid-btn,video){display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#000}
+:is(#v-eagles,#v-legislature) .egv.egv-tall :is(.legvid-btn,video){aspect-ratio:9/16}
+:is(#v-eagles,#v-legislature) .egv p{text-align:center;font-size:14.5px;margin:8px 0 0}
 /* share buttons */
 .egshare{display:block;margin:8px auto 0;padding:8px 16px;border-radius:999px;border:1.5px solid #b87333;background:#fff;color:#7b1e2b;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .egshare::before{content:"\2197\00a0"}
@@ -1198,3 +1198,7 @@ body.hrbpage header .hlogo,body.hrbpage header .ht{display:none}
 body.hrbpage header .hrbbrand{display:block;flex:1;min-width:0}
 body.hrbpage header .hrbbrand img{display:block;height:66px;width:auto;border-radius:6px}
 body.hrbpage #menubtn{border-color:#e0b083;color:#fff}
+#v-eagles #eg-shorts-list .egstack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin:0}
+#v-eagles #eg-shorts-list .egv{margin:0;max-width:none}
+@media(min-width:760px){#v-eagles #eg-shorts-list .egstack{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#v-eagles #eg-shorts-list .egshare{padding:7px 10px;font-size:12.5px}
