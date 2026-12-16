@@ -1038,3 +1038,9 @@ ul.srclist a{white-space:nowrap;font-weight:600}
 #v-eagles .egdeck-bar button{background:#16304f;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;cursor:pointer;min-width:92px}
 #v-eagles .egdeck-bar button:disabled{opacity:.35;cursor:default}
 #v-eagles .egdeck-n{font-weight:700;color:#16304f;font-size:14px}
+#v-eagles .egaud{margin:0 0 14px}
+#v-eagles .egaud-btn{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border:0;border-radius:12px;background:linear-gradient(135deg,#16304f 0%,#2f3a48 100%);color:#fff;text-align:left;cursor:pointer;box-shadow:0 2px 8px rgba(22,48,79,.2)}
+#v-eagles .egaud-play{flex:none;width:44px;height:44px;border-radius:50%;background:#f2b705;color:#16304f;display:flex;align-items:center;justify-content:center;font-size:18px}
+#v-eagles .egaud-t{display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:1.3}
+#v-eagles .egaud-t span{font-size:12.5px;color:#dde3ea}
+#v-eagles .egaud iframe{width:100%;height:140px;border:0;border-radius:12px;background:#0f2238}

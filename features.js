@@ -1478,3 +1478,15 @@ function setPageAddress(id){
   function init(){ document.querySelectorAll('.egdeck').forEach(setup); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
+
+/* Eagles audio overview: load the Google Drive player only after the person taps. */
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.egaud-btn'); if(!b) return;
+    var id=b.getAttribute('data-aud'); if(!/^[A-Za-z0-9_-]+$/.test(id)) return;
+    var f=document.createElement('iframe');
+    f.src='https://drive.google.com/file/d/'+id+'/preview';
+    f.allow='autoplay'; f.title='Audio overview'; f.referrerPolicy='no-referrer';
+    b.replaceWith(f);
+  });
+})();
