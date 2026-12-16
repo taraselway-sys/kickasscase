@@ -1236,6 +1236,7 @@ function initFeatures(){
   var _show=show;
   window.show=function(id){ _show(id); setPageAddress(id); setPageTitle(id);
     try{ document.body.classList.toggle('egpage', id==='eagles'||id==='egletters'); }catch(e){}
+    try{ document.body.classList.toggle('hrbpage', id==='legislature'); }catch(e){}
     if(id==='dates') renderDates();
     if(id==='complaint'){ renderClaimWizard(); updateMeter(); }
     if(id==='rebuttal') renderRebuttal();
@@ -1310,6 +1311,16 @@ function setPageAddress(id){
 (function(){
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('.legvid-btn'); if(!b) return;
+    var src=b.getAttribute('data-src');
+    if(src){   // hosted with the site: plays in the page on every phone
+      var v=document.createElement('video'), im=b.querySelector('img');
+      v.controls=true; v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.preload='metadata';
+      if(im) v.poster=im.getAttribute('src'); v.src=src;
+      v.setAttribute('aria-label',(b.getAttribute('aria-label')||'Video').replace(/^Play: /,''));
+      document.querySelectorAll('.egv video').forEach(function(o){ try{ o.pause(); }catch(e){} });
+      b.replaceWith(v); try{ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){}
+      return;
+    }
     var id=b.getAttribute('data-vid'); if(!/^[A-Za-z0-9_-]+$/.test(id)) return;
     var f=document.createElement('iframe');
     f.src='https://drive.google.com/file/d/'+id+'/preview';
@@ -1318,6 +1329,28 @@ function setPageAddress(id){
     f.loading='lazy'; f.referrerPolicy='no-referrer';
     var w=b.closest('.legvid'); if(w&&w.closest('#v-eagles')) w.classList.add('legvid-on');
     b.replaceWith(f);
+  });
+})();
+
+/* Share buttons: copy the item's link and say so; if copying is blocked, show the link with a Copy button. */
+(function(){
+  function abs(u){ return /^https?:/.test(u)?u:(location.origin+u); }
+  function done(b){ var t=b.getAttribute('data-label')||b.textContent; b.setAttribute('data-label',t); b.textContent='Link copied \u2713'; b.classList.add('ok');
+    clearTimeout(b._t); b._t=setTimeout(function(){ b.textContent=t; b.classList.remove('ok'); },2600); }
+  function box(b,url){
+    var x=b.nextElementSibling; if(x&&x.classList.contains('egsharebox')){ x.remove(); return; }
+    x=document.createElement('div'); x.className='egsharebox';
+    var i=document.createElement('input'); i.type='text'; i.readOnly=true; i.value=url; i.setAttribute('aria-label','Link to share');
+    var c=document.createElement('button'); c.type='button'; c.textContent='Copy';
+    c.addEventListener('click',function(){ i.focus(); i.select(); try{ i.setSelectionRange(0,url.length); }catch(e){}
+      var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} c.textContent=ok?'Copied \u2713':'Press and hold the link to copy'; });
+    x.appendChild(i); x.appendChild(c); b.parentNode.insertBefore(x,b.nextSibling);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.egshare'); if(!b) return;
+    var url=abs(b.getAttribute('data-share'));
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ done(b); },function(){ box(b,url); }); }
+    else box(b,url);
   });
 })();
 

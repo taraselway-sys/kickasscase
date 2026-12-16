@@ -21,6 +21,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // video and audio stream straight from the network (they are large and use range requests)
+  if (req.headers.has('range') || /\.(mp4|m4a)$/i.test(url.pathname)) return;
 
   // network first for everything, so a new version is always picked up together;
   // the stored copy is used only when there is no connection

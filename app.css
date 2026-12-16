@@ -1163,3 +1163,38 @@ body.egpage #drop button.dlink svg,body.egpage #moresheet button.dlink svg{color
 .egtot .egtot-all b{font-size:30px;color:#e0b083}
 .egtot .egtot-all span{font-size:15px;color:#fff}
 @media (max-width:480px){.egtot{grid-template-columns:repeat(2,1fr)}}
+
+/* eagles videos hosted with the site: one column, each player in its own shape */
+#v-eagles .egstack{display:block;margin:0 0 14px}
+#v-eagles .egv{margin:0 auto 20px;max-width:720px}
+#v-eagles .egv.egv-tall{max-width:330px}
+#v-eagles .egv .legvid-btn,#v-eagles .egv video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#000}
+#v-eagles .egv.egv-tall .legvid-btn,#v-eagles .egv.egv-tall video{aspect-ratio:9/16}
+#v-eagles .egv p{text-align:center;font-size:14.5px;margin:8px 0 0}
+/* share buttons */
+.egshare{display:block;margin:8px auto 0;padding:8px 16px;border-radius:999px;border:1.5px solid #b87333;background:#fff;color:#7b1e2b;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.egshare::before{content:"\2197\00a0"}
+.egshare:hover,.egshare:focus-visible{background:#f6f1e7}
+.egshare.ok{background:#1f4d2e;border-color:#1f4d2e;color:#fff}
+.egshare.ok::before{content:""}
+.egshare.egshare-lt{margin:10px 0 0;background:transparent;color:#fff;border-color:#e0b083}
+.egshare.egshare-lt:hover{background:rgba(255,255,255,.12)}
+.egvid .egshare{margin-left:0}
+.egsharebox{display:flex;gap:8px;margin:8px auto 0;max-width:420px}
+.egsharebox input{flex:1;min-width:0;font:inherit;font-size:14px;padding:8px 10px;border:1px solid #e0b083;border-radius:8px;background:#fff;color:#222}
+.egsharebox button{flex:none;padding:8px 14px;border-radius:8px;border:0;background:#1f4d2e;color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+/* comics and at-a-glance graphics */
+#v-eagles .egfocus{margin:0 0 10px;font-size:14.5px;line-height:1.45}
+#v-eagles .egfocus b{color:#7b1e2b}
+#v-eagles .egdeck.egdeck-tall{max-width:440px;margin:0 auto}
+#v-eagles .egdeck.egdeck-tall .egdeck-v{aspect-ratio:1092/1942;background:#f6f1e7}
+#v-eagles .egfig{margin:0 0 14px}
+#v-eagles .egfig img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #e0b083}
+#v-eagles .egfig.egfig-tall{max-width:440px;margin-left:auto;margin-right:auto}
+/* Fix the Bureau page: maroon and copper header with its own logo */
+header .hrbbrand{display:none}
+body.hrbpage header{background:#5e1622;border-bottom:4px solid #b87333}
+body.hrbpage header .hlogo,body.hrbpage header .ht{display:none}
+body.hrbpage header .hrbbrand{display:block;flex:1;min-width:0}
+body.hrbpage header .hrbbrand img{display:block;height:66px;width:auto;border-radius:6px}
+body.hrbpage #menubtn{border-color:#e0b083;color:#fff}
