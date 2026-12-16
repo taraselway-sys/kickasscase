@@ -1085,3 +1085,6 @@ ul.srclist a{white-space:nowrap;font-weight:600}
 #v-eagles details.egstall>summary{cursor:pointer;padding:12px 0;font-weight:700;color:#16304f;font-size:1.02em}
 #v-eagles details.egstall[open]>summary{border-bottom:1px solid #e3e7ec;margin-bottom:8px}
 @media(min-width:521px){.egtiles.eight{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#v-eagles .egdoable{border-left:5px solid #16304f;background:#f4f6f9}
+#v-eagles .egdoable p{margin:0;font-size:15.5px;line-height:1.55}
+#v-eagles .egdoable b{color:#16304f}
