@@ -1081,3 +1081,6 @@ ul.srclist a{white-space:nowrap;font-weight:600}
 #v-eagles ul.egallies li.eggrp{list-style:none;margin:12px 0 4px -18px;font-weight:700;color:#16304f;text-transform:uppercase;font-size:.8em;letter-spacing:.06em}
 #v-eagles .egct{font-size:.9em;color:#444;overflow-wrap:anywhere}
 @media (max-width:480px){#v-eagles figure.egsfig{float:none;width:100%;max-width:none;margin:6px 0}}
+#v-eagles details.egstall{border:1px solid #d5dbe3;border-radius:8px;margin:10px 0;padding:0 12px;background:#f7f9fb}
+#v-eagles details.egstall>summary{cursor:pointer;padding:12px 0;font-weight:700;color:#16304f;font-size:1.02em}
+#v-eagles details.egstall[open]>summary{border-bottom:1px solid #e3e7ec;margin-bottom:8px}
