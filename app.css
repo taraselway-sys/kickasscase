@@ -1279,3 +1279,8 @@ body.hrbpage #dlg h3,body.hrbpage #dlg .dlab{color:#5e1622}
 #v-legislature .egmore h3{color:#7b1e2b}
 body.hrbpage .band:has(> .tagline){display:none}
 body.hrbpage nav{display:none}
+
+/* Eagles page: three headline graphics at the top (swipe on phones, side by side on wide screens) */
+#v-eagles .egtop{display:flex;align-items:center;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 12px;padding:0 0 6px;-webkit-overflow-scrolling:touch}
+#v-eagles .egtop img{flex:0 0 88%;width:88%;height:auto;border-radius:13px;scroll-snap-align:center}
+@media(min-width:900px){#v-eagles .egtop{overflow:visible}#v-eagles .egtop img{flex:1 1 0;width:0}}
