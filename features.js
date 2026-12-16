@@ -1499,6 +1499,7 @@ function setPageAddress(id){
     det.addEventListener('toggle',function(){ if(det.open) load(); });
     tb.addEventListener('click',function(e){ var l=e.target.closest('.egtx-l'); if(!l||!segs) return; au.currentTime=segs[+l.getAttribute('data-i')].s+0.01; au.play(); });
   }
-  function init(){ document.querySelectorAll('#eg-pod').forEach(setup); }
+  function init(){ var all=document.querySelectorAll('#v-eagles .egaud'); all.forEach(setup);
+    all.forEach(function(b){ var a=b.querySelector('audio'); a.addEventListener('play',function(){ all.forEach(function(o){ var x=o.querySelector('audio'); if(x!==a) x.pause(); }); }); }); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
