@@ -1288,6 +1288,7 @@ function setPageAddress(id){
     f.allow='autoplay; fullscreen'; f.setAttribute('allowfullscreen','');
     f.title=((b.parentNode.querySelector('b')||{}).textContent)||'Video';
     f.loading='lazy'; f.referrerPolicy='no-referrer';
+    var w=b.closest('.legvid'); if(w&&w.closest('#v-eagles')) w.classList.add('legvid-on');
     b.replaceWith(f);
   });
 })();
@@ -1479,14 +1480,25 @@ function setPageAddress(id){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 
-/* Eagles audio overview: load the Google Drive player only after the person taps. */
+/* Eagles podcast: live captions and a transcript that follows the audio. */
 (function(){
-  document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('.egaud-btn'); if(!b) return;
-    var id=b.getAttribute('data-aud'); if(!/^[A-Za-z0-9_-]+$/.test(id)) return;
-    var f=document.createElement('iframe');
-    f.src='https://drive.google.com/file/d/'+id+'/preview';
-    f.allow='autoplay'; f.title='Podcast'; f.referrerPolicy='no-referrer';
-    b.replaceWith(f);
-  });
+  function setup(box){
+    var au=box.querySelector('audio'), cc=box.querySelector('.egcc'), tb=box.querySelector('.egtx-b'), det=box.querySelector('.egtx');
+    var segs=null, lines=[], cur=-1, loading=false;
+    function load(){ if(segs||loading) return; loading=true;
+      fetch(au.getAttribute('data-tx')).then(function(r){ return r.json(); }).then(function(j){ segs=j;
+        var frag=document.createDocumentFragment();
+        segs.forEach(function(g,i){ var sp=document.createElement('span'); sp.className='egtx-l'; sp.textContent=g.t+' '; sp.setAttribute('data-i',i); frag.appendChild(sp); lines.push(sp); });
+        tb.appendChild(frag); tick(); }).catch(function(){ loading=false; }); }
+    function find(t){ var lo=0, hi=segs.length-1, ans=-1; while(lo<=hi){ var mid=(lo+hi)>>1; if(segs[mid].s<=t){ ans=mid; lo=mid+1; } else hi=mid-1; } return ans; }
+    function tick(){ if(!segs) return; var i=find(au.currentTime); if(i===cur) return;
+      if(cur>=0&&lines[cur]) lines[cur].classList.remove('on'); cur=i;
+      if(i<0){ return; } cc.textContent=segs[i].t; lines[i].classList.add('on');
+      if(det.open){ var top=lines[i].offsetTop-tb.offsetTop; if(top<tb.scrollTop||top>tb.scrollTop+tb.clientHeight-40) tb.scrollTop=Math.max(0,top-60); } }
+    au.addEventListener('play',load); au.addEventListener('timeupdate',tick); au.addEventListener('seeked',tick);
+    det.addEventListener('toggle',function(){ if(det.open) load(); });
+    tb.addEventListener('click',function(e){ var l=e.target.closest('.egtx-l'); if(!l||!segs) return; au.currentTime=segs[+l.getAttribute('data-i')].s+0.01; au.play(); });
+  }
+  function init(){ document.querySelectorAll('#eg-pod').forEach(setup); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
