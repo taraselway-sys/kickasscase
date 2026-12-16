@@ -1486,7 +1486,7 @@ function setPageAddress(id){
     var id=b.getAttribute('data-aud'); if(!/^[A-Za-z0-9_-]+$/.test(id)) return;
     var f=document.createElement('iframe');
     f.src='https://drive.google.com/file/d/'+id+'/preview';
-    f.allow='autoplay'; f.title='Audio overview'; f.referrerPolicy='no-referrer';
+    f.allow='autoplay'; f.title='Podcast'; f.referrerPolicy='no-referrer';
     b.replaceWith(f);
   });
 })();
