@@ -1153,3 +1153,13 @@ body.egpage #drop button.dlink svg,body.egpage #moresheet button.dlink svg{color
 #egl-gate .pri{background:#1f4d2e;color:#fff}
 #egl-gate .row{margin:0}
 @media print{#egl-gate{display:none !important}}
+
+/* letters page totals */
+.egtot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.egtot > div{background:#f6f1e7;border:1px solid #e0b083;border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:2px}
+.egtot b{font-size:22px;line-height:1.1;color:#7b1e2b}
+.egtot span{font-size:12.5px;line-height:1.3;color:#1f4d2e;font-weight:600}
+.egtot .egtot-all{grid-column:1/-1;background:#1f4d2e;border-color:#1f4d2e;flex-direction:row;align-items:baseline;gap:10px}
+.egtot .egtot-all b{font-size:30px;color:#e0b083}
+.egtot .egtot-all span{font-size:15px;color:#fff}
+@media (max-width:480px){.egtot{grid-template-columns:repeat(2,1fr)}}
