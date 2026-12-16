@@ -1232,3 +1232,41 @@ body.hrbpage #menubtn{border-color:#e0b083;color:#fff}
 #v-eagles .egmore{margin:22px 2px 12px}
 #v-eagles .egmore h3{margin:0 0 6px;font-size:20px;color:#7b1e2b}
 #v-eagles .egmore p{margin:0;font-size:15px;line-height:1.5;color:#1f4d2e}
+
+/* Fix the Bureau page: maroon, copper and gold throughout (matches its header and logo) */
+body.hrbpage{--navy:#5e1622;--blue:#8a2f1f;--gold:#c9a24a;--ok:#8a2f1f;--tint:#fbf3ea;--line:#e6d5c0;--bg:#fbf8f3}
+#v-legislature h3{color:#5e1622}
+#v-legislature .card{border-top:3px solid #b87333}
+#v-legislature a{color:#7b1e2b}
+#v-legislature .legdoc{background:linear-gradient(135deg,#5e1622 0%,#7b1e2b 100%);border-left:5px solid #c9a24a}
+#v-legislature a.legdoc,#v-legislature a.legdoc *{color:#fff}
+#v-legislature a.legdoc .legdoc-d{color:#f1e3d3}
+#v-legislature a.legdoc .legdoc-go{color:#e8c56a}
+#v-legislature .legdoc:hover,#v-legislature .legdoc:focus-visible{box-shadow:0 6px 16px rgba(94,22,34,.3)}
+#v-legislature .legvid-play{background:rgba(94,22,34,.9);color:#e8c56a}
+#v-legislature .legvid-btn:hover .legvid-play{background:#b87333;color:#fff}
+#v-legislature .gterm b{color:#5e1622}
+#v-legislature .lawcite{border-left-color:#b87333}
+#v-legislature button.pri{background:#5e1622;border-color:#5e1622;color:#fff}
+#v-legislature button.pri:hover{background:#7b1e2b}
+#v-legislature :is(input,textarea,select):focus{border-color:#b87333;box-shadow:0 0 0 3px rgba(184,115,51,.2);outline:0}
+#v-legislature .chk input{accent-color:#5e1622}
+body.hrbpage #welcome{background:rgba(60,14,22,.66)}
+body.hrbpage #welcome .wbox{border-top-color:#5e1622;box-shadow:0 0 0 2px #b87333,0 20px 50px rgba(0,0,0,.3)}
+body.hrbpage #welcome h2,body.hrbpage #welcome .wsig{color:#5e1622}
+body.hrbpage #welcome .wme{border-color:#c9a24a}
+body.hrbpage #welcome .wlink{color:#7b1e2b}
+body.hrbpage #welcome .wsocial{background:#fbf3ea;border-color:#e0b083;border-left-color:#5e1622}
+body.hrbpage #welcome .wgo{background:#5e1622;border-color:#5e1622;color:#fff}
+body.hrbpage #scrim,body.hrbpage #morescrim{background:rgba(60,14,22,.45)}
+body.hrbpage #drop,body.hrbpage #moresheet{border-top:5px solid #5e1622;border-bottom:3px solid #b87333}
+body.hrbpage #drop .dgrp{color:#b87333}
+body.hrbpage #drop button.dlink,body.hrbpage #moresheet button.dlink{color:#5e1622}
+body.hrbpage #drop button.dlink svg,body.hrbpage #moresheet button.dlink svg{color:#b87333;stroke:#b87333}
+body.hrbpage #drop .srchwrap input[type=search]:focus{border-color:#5e1622;box-shadow:0 0 0 3px rgba(94,22,34,.15)}
+body.hrbpage .srchres .sp{color:#b87333} body.hrbpage .srchres .st{color:#5e1622}
+body.hrbpage #dlgscrim{background:rgba(60,14,22,.5)}
+body.hrbpage #dlg{border-top:5px solid #5e1622;box-shadow:0 0 0 2px #b87333,0 12px 40px rgba(0,0,0,.25)}
+body.hrbpage #dlg h3,body.hrbpage #dlg .dlab{color:#5e1622}
+#v-legislature .phead .picon{background:linear-gradient(150deg,#4a0f1a,#7b1e2b);color:#e8c56a;box-shadow:0 4px 12px rgba(94,22,34,.25)}
+#v-legislature .card.pintro{border-color:#e6d5c0;border-left-color:#5e1622}
