@@ -1394,7 +1394,7 @@ function setPageAddress(id){
     var L=[];
     L.push(today()); L.push('');
     L.push('Dear '+(to||'Montana Legislator')+':'); L.push('');
-    L.push('My name is '+(name||'[your name]')+', and I live in '+where+'. I am writing to ask you to support the Montana Eagle and Raptor Rescue and Protection Act in the 2027 session.'); L.push('');
+    L.push('My name is '+(name||'[your name]')+', and I live in '+where+'. I am writing to ask you to support the Montana Copper and Eagle Revitalization Act in the 2027 session.'); L.push('');
     L.push('Bald and golden eagles and other raptors across Montana are being poisoned by lead from bullet fragments left in gut piles and unrecovered animals. Nearly 90% of free-flying bald eagles tested in Montana in winter had lead above background levels. Since 2011, sections 87-1-201(13) and 87-1-301(6), MCA, have barred Fish, Wildlife and Parks and the Fish and Wildlife Commission from regulating \u201cthe chemical elements of ammunition used for hunting,\u201d so our wildlife managers cannot act.'); L.push('');
     L.push('Please support legislation that would:');
     L.push('\u2022 Strike the lead clause from 87-1-201(13) and 87-1-301(6), while keeping the general bar on regulating firearms and ammunition.');
@@ -1424,7 +1424,7 @@ function setPageAddress(id){
   function text(){ return document.getElementById('ew-letter').value; }
   document.getElementById('ew-mail').addEventListener('click',function(){
     var to=v('ew-toemail').replace(/\s+/g,'');
-    var href='mailto:'+encodeURI(to)+'?subject='+encodeURIComponent('Please support the Montana Eagle and Raptor Rescue and Protection Act')+'&body='+encodeURIComponent(text());
+    var href='mailto:'+encodeURI(to)+'?subject='+encodeURIComponent('Please support the Montana Copper and Eagle Revitalization Act')+'&body='+encodeURIComponent(text());
     window.location.href=href;
     msg('Your email app should open with the letter. If it does not, use Copy it and paste the letter into an email.');
   });
