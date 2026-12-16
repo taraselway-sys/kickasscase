@@ -1228,3 +1228,7 @@ body.hrbpage #menubtn{border-color:#e0b083;color:#fff}
 #v-eagles .egfold[open] > summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #e0b083}
 #v-eagles .egfold[open] > summary .egfold-c::before{top:56%;transform:translate(-50%,-50%) rotate(225deg)}
 #v-eagles .egfold > summary:focus-visible{outline:2px solid #b87333;outline-offset:4px;border-radius:8px}
+
+#v-eagles .egmore{margin:22px 2px 12px}
+#v-eagles .egmore h3{margin:0 0 6px;font-size:20px;color:#7b1e2b}
+#v-eagles .egmore p{margin:0;font-size:15px;line-height:1.5;color:#1f4d2e}
