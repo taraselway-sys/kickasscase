@@ -210,3 +210,51 @@
   to = "/eagles/audio/podcast-nine-words.m4a"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/eagles/video/chain-reaction.mp4"
+  to = "/eagles/video/saving-montanas-eagles.mp4"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/eagles/video/lead-bullet-battle.mp4"
+  to = "/eagles/video/saving-montanas-eagles.mp4"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/eagles/video/copper-bullets-save-eagles.mp4"
+  to = "/eagles/video/flipping-montanas-copper-legacy.mp4"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/eagles/video/how-lead-poisons-eagles.mp4"
+  to = "/eagles/video/flipping-montanas-copper-legacy.mp4"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/eagles/video/law-that-banned-saving-eagles.mp4"
+  to = "/eagles/video/flipping-montanas-copper-legacy.mp4"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/eagles/video/lead-poisons-wintering-eagles.mp4"
+  to = "/eagles/video/flipping-montanas-copper-legacy.mp4"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/eagles/video/one-woman-war.mp4"
+  to = "/eagles/video/flipping-montanas-copper-legacy.mp4"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/eagles/video/toxic-shrapnel.mp4"
+  to = "/eagles/video/flipping-montanas-copper-legacy.mp4"
+  status = 301
+  force = true
