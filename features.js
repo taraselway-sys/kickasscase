@@ -1182,7 +1182,7 @@ function showWelcome(){
     (hb?'':eg?'<img class="wegpic" src="/eagles/img/tara-welcome-eagle.png" width="480" height="407" alt="Tara Walker with a bald eagle over the Montana mountains">'+
     '<h2 id="welcome-h">Welcome, hunters and neighbors.</h2>'+
     '<p class="wmsg">This is a plan to protect Montana\u2019s eagles and raptors from lead, built with hunters, not against them.</p>'+
-    '<p class="wmsg"><b>This is not a lead ban.</b> The bill bans nothing and takes no one\u2019s ammunition. It repeals nine words in state law, and a companion bill would reward hunters who choose copper ammunition, with vouchers, prize hunts and support for local shops. Pro-copper, not anti-lead.</p>':
+    '<p class="wmsg"><b>This is not a lead ban.</b> The bill bans nothing and takes no one\u2019s ammunition. It repeals nine words in state law, and a companion bill would reward hunters who choose copper ammunition, with vouchers, prize hunts and support for local shops. Pro-copper, pro-eagle, not anti-lead.</p>':
     '<h2 id="welcome-h">Welcome.</h2>'+
     '<p class="wmsg">You\u2019re not doing this alone anymore. Everything here is free, and everything you type stays on your device. Now let\u2019s kick some ass.</p>')+
     '<div class="wsigrow">'+(eg?'':'<img class="wme" src="/icons/tara-headshot.jpg" width="56" height="56" alt="Tara Walker">')+'<p class="wsig">\u2013Tara</p></div>'+
