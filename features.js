@@ -1179,11 +1179,13 @@ function showWelcome(){
   w.innerHTML='<div class="wbox">'+
     (hb?'<h2 id="welcome-h">Thank you for being here.</h2>'+
     '<p class="wmsg">The Montana Human Rights Bureau is supposed to protect Montanans from discrimination, and it is failing the people who come to it. I am taking it to the 2027 Montana Legislature, together with other people who have been through the Bureau. Here you can read the fix, share your own story, write your legislators, and join me. We are stronger in numbers and standing together.</p>':'')+
-    (hb?'':eg?'<h2 id="welcome-h">Thank you for being here.</h2>'+
-    '<p class="wmsg">Montana\u2019s eagles and raptors are being poisoned by lead, and state law keeps our own wildlife managers from doing anything about it. Here you can learn what is happening, read the bill, write your legislators, and join me. We are stronger in numbers and standing together.</p>':
+    (hb?'':eg?'<img class="wegpic" src="/eagles/img/tara-welcome-eagle.png" width="480" height="407" alt="Tara Walker with a bald eagle over the Montana mountains">'+
+    '<h2 id="welcome-h">Welcome, hunters and neighbors.</h2>'+
+    '<p class="wmsg">I grew up in my dad\u2019s gun shop and riding into the Bob Marshall, so this effort is built with hunters, not against them.</p>'+
+    '<p class="wmsg"><b>This is not a lead ban.</b> The bill bans nothing and takes no one\u2019s ammunition. It repeals nine words in state law, and a companion bill would reward hunters who choose copper ammunition, with vouchers, prize hunts and support for local shops. Pro-copper, not anti-lead.</p>':
     '<h2 id="welcome-h">Welcome.</h2>'+
     '<p class="wmsg">You\u2019re not doing this alone anymore. Everything here is free, and everything you type stays on your device. Now let\u2019s kick some ass.</p>')+
-    '<div class="wsigrow"><img class="wme" src="/icons/tara-headshot.jpg" width="56" height="56" alt="Tara Walker"><p class="wsig">\u2013Tara</p></div>'+
+    '<div class="wsigrow">'+(eg?'':'<img class="wme" src="/icons/tara-headshot.jpg" width="56" height="56" alt="Tara Walker">')+'<p class="wsig">\u2013Tara</p></div>'+
     (inSocialBrowser()?'<div class="wsocial"><b>You’re in '+(ig?'Instagram':'Facebook')+'’s browser.</b> Your work may not be saved here. Tap ••• and choose <b>Open in browser</b>.</div>':'')+
     '<p class="wfine"><button type="button" class="wlink" onclick="closeWelcome();show(\'terms\')">Read the terms and disclaimer</button></p>'+
     '<button type="button" class="pri wgo" onclick="closeWelcome()">'+(eg?'Let’s protect them':hb?'Let’s fix it':'Let’s get started')+'</button></div>';

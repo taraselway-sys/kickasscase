@@ -1294,3 +1294,6 @@ body.hrbpage nav{display:none}
 
 #v-eagles p.eginpic{margin:4px 0 14px}
 #v-eagles .egtop.egtop-one.pageend{margin:18px 0 12px}
+
+/* eagles welcome pop-up photo (Dec 17) */
+#welcome .wegpic{display:block;width:170px;height:auto;margin:0 auto 6px}
