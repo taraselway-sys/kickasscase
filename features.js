@@ -1468,10 +1468,8 @@ function setPageAddress(id){
     L.push('Please support legislation that would:');
     L.push('\u2022 Strike the lead clause from 87-1-201(13) and 87-1-301(6), while keeping the general bar on regulating firearms and ammunition.');
     L.push('\u2022 Allow lead rules only in priority areas, after a scientific review, tribal consultation and a local hearing.');
-    L.push('\u2022 Offer hunters vouchers for nonlead ammunition for a full season before any rule takes effect, redeemable at Montana stores.');
-    L.push('\u2022 Give access vouchers to low-income, tribal, disabled and youth hunters, so no one is priced out of hunting.');
-    L.push('\u2022 Fund range demonstrations, gut-pile options and grants to raptor rescue centers.');
-    L.push('\u2022 Require a lead monitoring study and reports every two years.');
+    L.push('\u2022 Require that nonlead ammunition be offered to hunters, free or at a reduced price, for a full season before any rule takes effect.');
+    L.push('\u2022 Ask the Legislature to weigh funding and incentive ideas, such as vouchers for copper ammunition, range demonstrations and grants to raptor rescue centers.');
     L.push('\u2022 Never restrict possessing or transporting lead ammunition, and never apply state rules inside reservation boundaries.');
     L.push('\u2022 Spend zero General Fund dollars.');
     L.push('');
