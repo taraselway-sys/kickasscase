@@ -1536,11 +1536,53 @@ function setPageAddress(id){
     v.addEventListener('touchstart',function(e){ var t=e.touches[0]; x0=t.clientX; y0=t.clientY; },{passive:true});
     v.addEventListener('touchend',function(e){ if(x0===null) return; var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
       if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) go(dx<0?i+1:i-1); },{passive:true});
-    v.addEventListener('click',function(e){ var r=v.getBoundingClientRect(); go(e.clientX-r.left<r.width/3?i-1:i+1); });
+    var big=!d.classList.contains('egdeck-tall');
+    v.addEventListener('click',function(e){ if(big&&window.egZoom){ window.egZoom(imgs,i,go); return; } var r=v.getBoundingClientRect(); go(e.clientX-r.left<r.width/3?i-1:i+1); });
     go(0);
   }
   function init(){ document.querySelectorAll('.egdeck').forEach(setup); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+
+/* Full-screen slide viewer: tap a slide; swipe, pinch or double-tap to zoom, X to close. */
+(function(){
+  var ov=null, im, lab, list, k, back, sc=1, tx=0, ty=0;
+  function el(t,c,h){ var e=document.createElement(t); if(c) e.className=c; if(h) e.innerHTML=h; return e; }
+  function apply(){ im.style.transform='translate('+tx+'px,'+ty+'px) scale('+sc+')'; }
+  function reset(){ sc=1; tx=0; ty=0; apply(); }
+  function show(j){ if(j<0||j>=list.length) return; k=j; im.src=list[k].currentSrc||list[k].src; im.alt=list[k].alt; lab.textContent=(k+1)+' / '+list.length; reset();
+    ov.querySelector('.egz-prev').disabled=(k===0); ov.querySelector('.egz-next').disabled=(k===list.length-1); }
+  function close(){ if(!ov) return; ov.classList.remove('on'); document.body.classList.remove('egz-open'); if(back) back(k); }
+  function build(){
+    ov=el('div','egz'); ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Slide, full screen');
+    ov.innerHTML='<button type="button" class="egz-x" aria-label="Close full screen">&times;</button><div class="egz-st"><img class="egz-im" alt=""></div>'+
+      '<div class="egz-bar"><button type="button" class="egz-prev" aria-label="Previous slide">&lsaquo; Back</button><span class="egz-n"></span><button type="button" class="egz-next" aria-label="Next slide">Next &rsaquo;</button></div>'+
+      '<p class="egz-tip">Turn your phone sideways for a bigger slide. Pinch or double-tap to zoom, and swipe for the next one.</p>';
+    document.body.appendChild(ov); im=ov.querySelector('.egz-im'); lab=ov.querySelector('.egz-n');
+    ov.querySelector('.egz-x').addEventListener('click',close);
+    ov.querySelector('.egz-prev').addEventListener('click',function(){ show(k-1); });
+    ov.querySelector('.egz-next').addEventListener('click',function(){ show(k+1); });
+    document.addEventListener('keydown',function(e){ if(!ov.classList.contains('on')) return;
+      if(e.key==='Escape') close(); else if(e.key==='ArrowRight') show(k+1); else if(e.key==='ArrowLeft') show(k-1); });
+    var st=ov.querySelector('.egz-st'), p0=null, d0=0, s0=1, t0x=0, t0y=0, last=0, moved=false;
+    function dist(t){ var a=t[0],b=t[1]; return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY); }
+    st.addEventListener('touchstart',function(e){ moved=false;
+      if(e.touches.length===2){ d0=dist(e.touches); s0=sc; p0=null; }
+      else { p0={x:e.touches[0].clientX,y:e.touches[0].clientY}; t0x=tx; t0y=ty; } },{passive:true});
+    st.addEventListener('touchmove',function(e){ e.preventDefault(); moved=true;
+      if(e.touches.length===2&&d0){ sc=Math.max(1,Math.min(5,s0*dist(e.touches)/d0)); if(sc===1){tx=0;ty=0;} apply(); }
+      else if(p0&&sc>1){ tx=t0x+e.touches[0].clientX-p0.x; ty=t0y+e.touches[0].clientY-p0.y; apply(); } },{passive:false});
+    st.addEventListener('touchend',function(e){
+      if(e.touches.length===0) d0=0;
+      if(p0&&sc===1&&e.changedTouches.length){ var dx=e.changedTouches[0].clientX-p0.x, dy=e.changedTouches[0].clientY-p0.y;
+        if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)) show(dx<0?k+1:k-1);
+        else if(dy>90&&Math.abs(dy)>Math.abs(dx)) close(); }
+      if(!moved&&e.changedTouches.length===1){ var now=Date.now(); if(now-last<300){ if(sc>1) reset(); else { sc=2.5; apply(); } last=0; } else last=now; }
+      p0=null; },{passive:true});
+    st.addEventListener('dblclick',function(){ if(sc>1) reset(); else { sc=2.5; apply(); } });
+  }
+  window.egZoom=function(imgs,j,cb){ if(!ov) build(); list=imgs; back=cb; ov.classList.add('on'); document.body.classList.add('egz-open'); show(j);
+    try{ ov.querySelector('.egz-x').focus(); }catch(e){} };
 })();
 
 /* Eagles podcast: live captions and a transcript that follows the audio. */
