@@ -258,3 +258,15 @@
   to = "/eagles/video/flipping-montanas-copper-legacy.mp4"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/eagles/docs/How-Copper-Incentives-Save-Montana-Eagles-Comic.pdf"
+  to = "/eagles/docs/How-Nine-Words-Grounded-Montanas-Eagles-Comic.pdf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/eagles/docs/Can-Montanas-Constitution-Protect-Eagles-from-Lead-Comic.pdf"
+  to = "/eagles/docs/How-Nine-Words-Grounded-Montanas-Eagles-Comic.pdf"
+  status = 301
+  force = true
