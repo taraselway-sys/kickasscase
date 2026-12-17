@@ -1291,3 +1291,6 @@ body.hrbpage nav{display:none}
 #v-legislature .egqr img{box-shadow:0 0 0 2px #b87333}
 #v-home .egqr img{box-shadow:0 0 0 2px var(--gold)}
 #v-home #home-share-list a{color:var(--blue)}
+
+#v-eagles p.eginpic{margin:4px 0 14px}
+#v-eagles .egtop.egtop-one.pageend{margin:18px 0 12px}
