@@ -7,6 +7,11 @@
 
 # Old file name from the first upload keeps working.
 [[redirects]]
+  from = "/legislature/docs/Proposed-Bill-Language.pdf"
+  to = "/legislature/docs/Fix-the-Human-Rights-Bureau-Information-Sheet.pdf"
+  status = 301
+
+[[redirects]]
   from = "/eagles/docs/Montana-Eagle-and-Raptor-Rescue-and-Protection-Act-Bill-and-Incentives-Addendum.pdf"
   to = "/eagles/docs/Implementation-and-Funding-Incentives-Grants-Pulling-Together.pdf"
   status = 301
