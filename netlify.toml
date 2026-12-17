@@ -270,3 +270,21 @@
   to = "/eagles/docs/How-Nine-Words-Grounded-Montanas-Eagles-Comic.pdf"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/eagles/share/the-nine-word-roadblock.jpg"
+  to = "/eagles/share/the-legal-roadblock-nine-words.jpg"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/eagles/share/the-montana-copper-and-eagle-revitalization-act.jpg"
+  to = "/eagles/share/the-companion-bill-incentives.jpg"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/eagles/share/the-copper-bullet-solution.jpg"
+  to = "/eagles/share/the-ballistics-of-impact.jpg"
+  status = 301
+  force = true
