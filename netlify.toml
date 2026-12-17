@@ -192,3 +192,21 @@
   to = "/eagles/docs/Montana-Eagle-Blueprint-Slide-Deck.pdf"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/eagles/audio/podcast-full.m4a"
+  to = "/eagles/audio/podcast-nine-words.m4a"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/eagles/audio/podcast-condensed.m4a"
+  to = "/eagles/audio/podcast-nine-words.m4a"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/eagles/audio/podcast-constitution.m4a"
+  to = "/eagles/audio/podcast-nine-words.m4a"
+  status = 301
+  force = true
