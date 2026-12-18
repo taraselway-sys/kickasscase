@@ -288,3 +288,9 @@
   to = "/eagles/share/the-ballistics-of-impact.jpg"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/eagles/video/copper-eagles-nine-words.mp4"
+  to = "/eagles/audio/podcast-nine-words.m4a"
+  status = 301
+  force = true
