@@ -1319,6 +1319,7 @@ body.egz-open{overflow:hidden}
 #drop button.dlink.actlink svg,#moresheet button.morelink.actlink svg,#drop button.dlink.actlink .di,#moresheet button.morelink.actlink .mi{color:#f1cf74!important;stroke:#f1cf74!important}
 #drop button.act-legislature,#moresheet button.act-legislature{background:linear-gradient(135deg,#5e1622,#8a2533)!important}
 #drop button.act-eagles,#moresheet button.act-eagles{background:linear-gradient(135deg,#1f4d2e,#2f6b40)!important}
+#drop button.act-record,#moresheet button.act-record{background:linear-gradient(135deg,#14284b,#23407a)!important}
 #moresheet .mgrp.actgrp+button.morelink.actlink{margin-top:2px}
 /* Fix the Bureau: the most recent filing shows page 1 of the brief as its button */
 a.legdoc.legfiling .legfiling-img{display:block;width:100%;max-width:420px;height:auto;border-radius:6px;margin:0 0 12px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35)}

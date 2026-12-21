@@ -984,7 +984,7 @@ function addView(id,title,sub,body){
    Same groups, same order, same labels, same icons. Groups follow the Home page's kinds of case. */
 var GUIDE_PDF='https://drive.google.com/file/d/1lFgkhsHbcjSTJBwbAN3cjTMxqOnmTlSc/view', SHEETS_PDF='https://drive.google.com/file/d/14U_Z_6bzd-7tcaqbCF54knXmyo69tKLs/view';
 var MENU=[
- ['Take action',[['legislature','Fix the Bureau: the 2027 Legislature'],['eagles','Protect eagles and raptors from lead']],'act'],
+ ['Take action',[['legislature','Fix the Bureau: the 2027 Legislature'],['eagles','Protect eagles and raptors from lead'],['url:https://walkervhamiltonfire.netlify.app/#evidence','My full evidentiary record against the fire department','folder-open','record']],'act'],
  ['Start here',[['home','Home'],['howto','How this works']]],
  ['Build your case file',[['timeline','Chronology'],['exhibits','Evidence'],['witnesses','Witness list'],['docs','Correspondence and filings'],['records','Records requests'],['deadline','Deadline calculator'],['dates','Your deadlines'],['packet','Case packet']]],
  ['Go to court',[['court','Court filings']]],
@@ -1021,7 +1021,7 @@ function buildMenus(){
     drop.querySelectorAll('.dgrp,.dlink').forEach(function(e){ e.remove(); });
     var h='';
     MENU.forEach(function(g){ var A=g[2]==='act'; h+='<div class="dgrp'+(A?' actgrp':'')+'">'+esc(g[0])+'</div>'+g[1].map(function(it){
-      return '<button class="dlink'+(A?' actlink act-'+it[0]:'')+'" onclick="'+menuAct(it,'closeMenu();').replace(/"/g,'&quot;')+'"><span class="di">'+menuIcon(it)+'</span>'+esc(it[1])+(it[0].indexOf('url:')===0?' ↗':'')+'</button>'; }).join(''); });
+      return '<button class="dlink'+(A?' actlink act-'+(it[3]||it[0]):'')+'" onclick="'+menuAct(it,'closeMenu();').replace(/"/g,'&quot;')+'"><span class="di">'+menuIcon(it)+'</span>'+esc(it[1])+(it[0].indexOf('url:')===0?' ↗':'')+'</button>'; }).join(''); });
     h+='<button class="dlink dclose" onclick="closeMenu()">Close</button>';
     drop.insertAdjacentHTML('beforeend',h);
   }
@@ -1031,7 +1031,7 @@ function buildMenus(){
     ms.querySelectorAll('.morelink,.mgrp').forEach(function(e){ e.remove(); });
     var m='';
     MENU.forEach(function(g){ var A=g[2]==='act'; m+='<div class="mgrp'+(A?' actgrp':'')+'">'+esc(g[0])+'</div>'+g[1].map(function(it){
-      return '<button class="morelink'+(A?' actlink act-'+it[0]:'')+'" onclick="'+menuAct(it,'closeMore();').replace(/"/g,'&quot;')+'"><span class="mi">'+menuIcon(it)+'</span>'+esc(it[1])+(it[0].indexOf('url:')===0?' ↗':'')+'</button>'; }).join(''); });
+      return '<button class="morelink'+(A?' actlink act-'+(it[3]||it[0]):'')+'" onclick="'+menuAct(it,'closeMore();').replace(/"/g,'&quot;')+'"><span class="mi">'+menuIcon(it)+'</span>'+esc(it[1])+(it[0].indexOf('url:')===0?' ↗':'')+'</button>'; }).join(''); });
     if(close) close.insertAdjacentHTML('beforebegin',m); else ms.insertAdjacentHTML('beforeend',m);
   }
 }
