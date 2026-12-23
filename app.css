@@ -1120,6 +1120,7 @@ body.egpage #menubtn{border-color:#e0b083;color:#fff}
 .egqr img{width:180px;height:180px;border:6px solid #fff;border-radius:10px;box-shadow:0 0 0 2px #b87333}
 body.egpage .band:has(> .tagline){display:none}
 body.egpage nav{display:none}
+body.egpage #menubtn{display:none}
 
 body.egpage header .egbrand img{display:block;height:66px;width:auto;border-radius:6px}
 
