@@ -1459,17 +1459,16 @@ function setPageAddress(id){
     L.push(today()); L.push('');
     L.push('Dear '+(to||'Montana Legislator')+':'); L.push('');
     L.push('My name is '+(name||'[your name]')+', and I live in '+where+'. I am writing to ask you to support the Montana Copper and Eagle Revitalization Act in the 2027 session.'); L.push('');
-    L.push('Bald and golden eagles and other raptors across Montana are being poisoned by lead from bullet fragments left in gut piles and unrecovered animals. Nearly 90% of free-flying bald eagles tested in Montana in winter had lead above background levels. Since 2011, sections 87-1-201(13) and 87-1-301(6), MCA, have barred Fish, Wildlife and Parks and the Fish and Wildlife Commission from regulating \u201cthe chemical elements of ammunition used for hunting,\u201d so our wildlife managers cannot act.'); L.push('');
-    L.push('Please support legislation that would:');
-    L.push('\u2022 Strike the lead clause from 87-1-201(13) and 87-1-301(6), while keeping the general bar on regulating firearms and ammunition.');
-    L.push('\u2022 Allow lead rules only in priority areas, after a scientific review, tribal consultation and a local hearing.');
-    L.push('\u2022 Require that nonlead ammunition be offered to hunters, free or at a reduced price, for a full season before any rule takes effect.');
-    L.push('\u2022 Ask the Legislature to weigh funding and incentive ideas, such as vouchers for copper ammunition, range demonstrations and grants to raptor rescue centers.');
-    L.push('\u2022 Never restrict possessing or transporting lead ammunition, and never apply state rules inside reservation boundaries.');
-    L.push('\u2022 Spend zero General Fund dollars.');
+    L.push('Bald and golden eagles and other raptors across Montana are being poisoned by lead from bullet fragments left in gut piles and unrecovered animals. Nearly 90% of free-flying bald eagles tested in Montana in winter had lead above background levels.'); L.push('');
+    L.push('This bill helps hunters switch to copper and other nonlead ammunition, and every part of it is voluntary. Please support it. It would:');
+    L.push('\u2022 Offer vouchers toward nonlead ammunition at participating Montana stores, including up to $100 a year for low-income hunters who identify a need.');
+    L.push('\u2022 Pay youth licenses for hunters ages 12 through 19 who buy nonlead ammunition.');
+    L.push('\u2022 Fund free range demonstrations, gut-pile bins at game check stations, and grants to raptor rescue centers.');
+    L.push('\u2022 Invite Montana stores, outfitters, meat processors and taxidermists to join as Eagle Safe partners.');
+    L.push('\u2022 Run every program from one eagle and raptor account, with zero General Fund dollars.');
     L.push('');
     if(own){ L.push(own); L.push(''); }
-    L.push('You can read the information sheet and proposed bill language at www.tinyurl.com/montanaeagles.'); L.push('');
+    L.push('You can read more about the bill at www.tinyurl.com/montanaeagles.'); L.push('');
     L.push('Thank you for your time.'); L.push('');
     L.push('Sincerely,'); L.push('');
     L.push(name||'[your name]'); L.push(where);
